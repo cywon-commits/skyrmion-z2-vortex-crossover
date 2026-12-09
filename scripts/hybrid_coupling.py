@@ -1,8 +1,9 @@
 """Third-order gradient coupling between the A-C relative shift (m = 1) and the elliptic deformation (m = 2) on the mirror line J_AB = J_BC = 1.
 
 Bonds from sublattice s to s+1 (A->B, B->C, C->A) point along e_j = a1, -a2, a2-a1; with M_j v = v + v x (d z x e_j) the bond sum is
-    Sigma+ f(r) = sum_j M_j f(r + e_j) = sum_j exp(e_j.D) f = (3 + (3/4) D^2 + (1/8) T + ...) f ,   T = (4/3) sum_j (e_j.D)^3  ( = Re (dx + i dy)^3 for d = 0 ),
-and the bonds s -> s-1 give Sigma- with T -> -T.  D_i = d_i - d (z x e_i) x  is the covariant derivative of the chiral magnet.
+    O f = (1/2) sum_j [ M_j f(r + e_j) - M_j^T f(r - e_j) ] = T f / 8 + O(grad^5),   T f / 8 = sum_j [ (e_j.grad)^3 f / 6 + (1/2) ((e_j.grad)^2 f) x (d z x e_j) ]
+(exchange: Re (dx + i dy)^3 / 8; DMI: a second-derivative term of the same trigonal symmetry; checked in operator_check.py).  Bonds s -> s-1 give -T.
+NOTE: V_direct below assumes n_B = n_A = n_C; in a field the hub director differs at O(h) and this evaluation is not reliable -- see indirect_coupling.py.
 For spins A = n + eta + u_A, B = -(n + eta), C = n + eta + u_C the odd part O = (Sigma+ - Sigma-)/2 = T/8 + ... gives
     E_3 = sum_A u_A.[-(J_AB + J_CA) O nu] + sum_C u_C.[(J_BC + J_CA) O nu] ,  nu = n + eta
 i.e. a static source -(1/4)(1 + J_CA) T n for the antisymmetric field (m = 3, trigonal warping of opposite sense on A and C) and the bilinear coupling
