@@ -145,8 +145,33 @@ def figure():
     fig.savefig('fig12_radial_mode.png')
 
 
+def bp_comparison():
+    """the scalar problem on a Belavin-Polyakov profile of the same radius R: with u = cos(theta),
+    -3 P = (3 J_CA / 4 R^2) min_f int du [ (1-u)^3 (1+u) f_u^2 + g u f^2 ] / int du f^2,   g = gamma h R^2 / (3 J_CA / 4)
+    compared with the scalar problem on the true profile (same code, same grid)."""
+    def scal(r, dr, th, tp, J2, gh):
+        w = 0.5 * (tp ** 2 + np.sin(th) ** 2 / r ** 2); n = len(r); K = np.zeros((n, n)); i = np.arange(n - 1)
+        kk = 0.75 * J2 * 0.5 * (r[1:] * w[1:] + r[:-1] * w[:-1]) / dr
+        K[i, i] += kk; K[i + 1, i + 1] += kk; K[i, i + 1] -= kk; K[i + 1, i] -= kk
+        K[np.arange(n), np.arange(n)] += r * dr * w * gh * np.cos(th)
+        return eigh(K, np.diag(r * dr * w), eigvals_only=True, subset_by_index=[0, 0])[0], (r * w * np.cos(th)).sum() / (r * w).sum()
+    d, J2 = 0.05, 0.5; gam = 1 - J2 / (2 * (2 - J2)); rows = []
+    print('     b     R*d      g     true profile   BP same R   ratio   <cos theta>_w true   rigid shift alone')
+    for b in (1.3, 1.5625, 2.1875, 3.2, 4.0, 8.0, 16.0):
+        h = b * d * d; r, dr, th, tp = profile(d, h / (2 - J2)); R = r[np.argmin(np.abs(th - np.pi / 2))]
+        l1, c1 = scal(r, dr, th, tp, J2, gam * h); l2, _ = scal(r, dr, 2 * np.arctan2(R, r), -2 * R / (r ** 2 + R ** 2), J2, gam * h)
+        rows.append(dict(b=b, R_d=R * d, g=gam * h * R * R / (0.75 * J2), P_true_profile=-l1 / 3 / d ** 2, P_BP=-l2 / 3 / d ** 2, mean_cos_true=c1, P_rigid_only=-gam * b * c1 / 3))
+        q = rows[-1]; print(f'{b:8.3f} {q["R_d"]:7.4f} {q["g"]:7.3f}   {q["P_true_profile"]:.4f}        {q["P_BP"]:.4f}     {q["P_BP"] / q["P_true_profile"]:.2f}      {c1:+.4f}             {q["P_rigid_only"]:+.4f}')
+    x = np.log([q['b'] for q in rows[:-1]]); k = np.polyfit(x, [q['P_true_profile'] for q in rows[:-1]], 1)
+    print(f'interpolation for 1.3 <= b <= 8 (scalar class):  P*/d^2 = {k[1]:.3f} + {k[0]:.3f} ln b')
+    with open('data/radial_mode_bp.csv', 'w', newline='') as f:
+        wr = csv.writer(f); wr.writerow(['# d -> 0 limit (J_CA = 1/2), scalar class: true skyrmion profile versus Belavin-Polyakov profile of the same radius; P in units of d^2']); wr.writerow(list(rows[0].keys()))
+        for q in rows: wr.writerow(list(q.values()))
+
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if what in ('run', 'all'): run()
     if what in ('fig', 'all'): figure()
     if what == 'asym': asymptotics()
+    if what == 'bp': bp_comparison()
