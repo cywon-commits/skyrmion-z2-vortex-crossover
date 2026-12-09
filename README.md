@@ -338,6 +338,8 @@ scripts/   figs.py                    위상결함·텍스처 개념도 (fig1–
            internal_modes.py          6절 (fig10)
            mode_budget.py             7절 (fig11)
            radial_mode.py             8절 (fig12)
+           ground_state_check.py      고전 바닥상태 점검: 무작위 초기조건 최소화로 공면/공선 두 상뿐이고
+                                      단위포 주기임을 확인 (data/ground_state_check_output.txt)
 figures/   fig1–fig12
 data/      각 스크립트의 출력과 4절의 스핀 배열
 ```

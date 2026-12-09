@@ -1,0 +1,9 @@
+J=(1, 1, 1): E/site num=-1.50000000 analytic=-1.50000000 [coplanar]  sing.vals/sqrtN=[0.7071 0.7071 0.    ]  sublattice spread=1.0e-07  |M|=0.0000
+J=(1, 0.7, 0.411): E/site num=-1.28900000 analytic=-1.28900000 [collinear]  sing.vals/sqrtN=[1. 0. 0.]  sublattice spread=3.0e-07  |M|=0.3333
+J=(1, 0.7, 0.7): E/site num=-1.24500000 analytic=-1.24500000 [coplanar]  sing.vals/sqrtN=[0.7649 0.6442 0.    ]  sublattice spread=9.5e-08  |M|=0.1000
+J=(1, 0.45, 0.45): E/site num=-1.10125000 analytic=-1.10125000 [coplanar]  sing.vals/sqrtN=[0.7956 0.6059 0.    ]  sublattice spread=1.7e-07  |M|=0.1833
+J=(1, 1, 0.6): E/site num=-1.43333333 analytic=-1.43333333 [coplanar]  sing.vals/sqrtN=[0.8924 0.4513 0.    ]  sublattice spread=8.9e-08  |M|=0.2222
+J=(1, 1, 0.45): E/site num=-1.55000000 analytic=-1.55000000 [collinear]  sing.vals/sqrtN=[1. 0. 0.]  sublattice spread=1.2e-07  |M|=0.3333
+J=(1, 2.5, 2.5): E/site num=-4.00000000 analytic=-4.00000000 [collinear]  sing.vals/sqrtN=[1. 0. 0.]  sublattice spread=7.3e-08  |M|=0.3333
+J=(1, 0.9, 0.5): E/site num=-1.40277778 analytic=-1.40277778 [coplanar]  sing.vals/sqrtN=[0.9651 0.2619 0.    ]  sublattice spread=9.9e-08  |M|=0.2983
+J=(0.6, 1, 0.35): E/site num=-1.25000000 analytic=-1.25000000 [collinear]  sing.vals/sqrtN=[1. 0. 0.]  sublattice spread=2.2e-07  |M|=0.3333
