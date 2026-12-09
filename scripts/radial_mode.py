@@ -19,19 +19,19 @@ S_HEL = -1.0
 
 
 def profile(d, H, n=1400):
-    A, D = 0.75, 1.5 * d; Rmax = 16.0 / d; eps = 1e-4 / d
+    A, D = 0.75, 1.5 * d; Rmax = min(16.0 / d, 14.0 * np.sqrt(2 * A / H)); eps = 1e-5 * Rmax
     def rhs(r, y):
         th, tp = y; return np.vstack([tp, -tp / r + np.sin(th) * np.cos(th) / r ** 2 + (D * S_HEL / A) * np.sin(th) ** 2 / r + (H / (2 * A)) * np.sin(th)])
     def bc(ya, yb): return np.array([ya[0] - np.pi, yb[0]])
     best = None
-    for R0 in np.array([0.6, 1.0, 1.5, 2.2, 3.0]) / d:
+    for R0 in np.array([0.6, 1.0, 1.5, 2.2, 3.0, 0.3, 0.15, 0.08, 0.04]) / d:
         r = np.linspace(eps, Rmax, 4000); kap = np.sqrt(H / (2 * A)); th0 = 2 * np.arctan2(R0 * np.exp(-kap * (r - R0) * (r > R0)), r)
         sol = solve_bvp(rhs, bc, r, np.vstack([th0, np.gradient(th0, r)]), tol=1e-7, max_nodes=200000)
         if not sol.success: continue
         rr = np.linspace(eps, Rmax, 20000); th = sol.sol(rr)[0]
         if th.max() > np.pi + 1e-3 or th.min() < -1e-3 or abs(th[len(th) // 3]) > 3.0: continue      # monotone skyrmion only
         Rs = rr[np.argmin(np.abs(th - np.pi / 2))]
-        if Rs < 0.05 / d: continue
+        if Rs < 12 * Rmax / n: continue
         best = sol; break
     if best is None: raise RuntimeError('no skyrmion profile')
     dr = Rmax / n; r = (np.arange(n) + 0.5) * dr; y = best.sol(r)
@@ -73,6 +73,32 @@ def solve(d, b, JCA=None, verbose=False):
         if JCA is not None or abs(Pn - P) < 1e-6: break
         P = Pn
     return out, prof
+
+
+def scalar_bound(d, b, J2=0.5):
+    """restricted class eta = f(r) * (translation mode): <f t|G|f t> = (3/4) int |grad f|^2 |t|^2 exactly, so
+    3 P >= -min_f int r dr w [ (3/4) J2 f'^2 + gamma h cos(theta) f^2 ] / int r dr w f^2,  w = (theta'^2 + sin^2/r^2)/2"""
+    h = b * d * d; H = h / (2 - J2); gam = 1 - J2 / (2 * (2 - J2)); r, dr, th, tp = profile(d, H); n = len(r)
+    w = 0.5 * (tp ** 2 + np.sin(th) ** 2 / r ** 2); K = np.zeros((n, n)); i = np.arange(n - 1)
+    kk = 0.75 * J2 * 0.5 * (r[1:] * w[1:] + r[:-1] * w[:-1]) / dr
+    K[i, i] += kk; K[i + 1, i + 1] += kk; K[i, i + 1] -= kk; K[i + 1, i] -= kk
+    K[np.arange(n), np.arange(n)] += r * dr * w * gam * h * np.cos(th); N = np.diag(r * dr * w)
+    lam = eigh(K, N, eigvals_only=True, subset_by_index=[0, 0])[0]
+    Rs = r[np.argmin(np.abs(th - np.pi / 2))]
+    return -lam / 3 / d ** 2, Rs * d, np.sqrt(1.5 / H) * d
+
+
+def asymptotics():
+    rows = []
+    print('     b     R*d    L_H*d   L_H/R   P*/d^2 exact   scalar class   ratio')
+    for b in (1.3, 1.5625, 2.1875, 3.2, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0):
+        try: o, _ = solve(0.05, b, JCA=0.5); ps, Rd, LH = scalar_bound(0.05, b)
+        except RuntimeError: print(f'{b:8.3f}  no profile on this grid'); continue
+        rows.append(dict(b=b, R_d=Rd, LH_d=LH, P_exact_over_d2=o['P_star_over_d2'], P_scalar_over_d2=ps, mean_nz_true=o['mean_nz_true'], overlap_with_rigid=o['overlap_with_rigid']))
+        print(f'{b:8.3f} {Rd:7.4f} {LH:7.4f} {LH / Rd:7.2f}   {o["P_star_over_d2"]:.4f}         {ps:.4f}         {ps / o["P_star_over_d2"]:.3f}', flush=True)
+    with open('data/radial_mode_asymptotics.csv', 'w', newline='') as f:
+        wr = csv.writer(f); wr.writerow(['# d -> 0 limit (J_CA = 1/2): exact radial eigenvalue vs the scalar class eta = f(r) x translation mode']); wr.writerow(list(rows[0].keys()))
+        for r_ in rows: wr.writerow(list(r_.values()))
 
 
 def run():
@@ -123,3 +149,4 @@ if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if what in ('run', 'all'): run()
     if what in ('fig', 'all'): figure()
+    if what == 'asym': asymptotics()
