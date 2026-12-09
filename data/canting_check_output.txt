@@ -1,0 +1,33 @@
+=== tests on simple textures (L = 240, periodic) ===
+J=(1.0, 1.0, 0.3)  P=0.4000  T=0.3000
+  (i) uniform          lattice 1.200000   theory 1.200000
+  (ii) phi~cos(kx)     lattice 0.601233   theory 0.601234
+  (iii) spiral, phi || dn   lattice 1.196712   theory 1.196710
+  (iii) spiral, phi perp dn lattice 1.194246   theory 1.194243
+J=(1.2, 0.8, 0.25)  P=0.4600  T=0.2400
+  (i) uniform          lattice 1.379999   theory 1.380000
+  (ii) phi~cos(kx)     lattice 0.690986   theory 0.690987
+  (iii) spiral, phi || dn   lattice 1.376218   theory 1.376217
+  (iii) spiral, phi perp dn lattice 1.374246   theory 1.374243
+J=(1.0, 0.6, 0.375)  P=-0.0000  T=0.2250
+  (i) uniform          lattice 0.000000   theory -0.000000
+  (ii) phi~cos(kx)     lattice 0.000925   theory 0.000925
+  (iii) spiral, phi || dn   lattice 0.000000   theory -0.000000
+  (iii) spiral, phi perp dn lattice -0.001849   theory -0.001851
+
+=== Belavin-Polyakov skyrmion exactly on the boundary P = 0 ===
+J = [1.      0.7     0.41176]  P = 0.0  T = 0.28824
+  R=   6  translation d_x n       E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.00000
+  R=   6  n x d_x n               E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.00000
+  R=   6  gaussian * d_x n        E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.07389
+  R=  10  translation d_x n       E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.00017
+  R=  10  n x d_x n               E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.00017
+  R=  10  gaussian * d_x n        E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.07621
+  R=  16  translation d_x n       E2 / [(3/4)T sum|phi|^2(grad n)^2] = -0.00089
+  R=  16  n x d_x n               E2 / [(3/4)T sum|phi|^2(grad n)^2] = -0.00089
+  R=  16  gaussian * d_x n        E2 / [(3/4)T sum|phi|^2(grad n)^2] = +0.07610
+
+=== same skyrmion slightly inside the LM region: effective stiffness of the zero modes ===
+  J_CA=0.38  P=+0.0540   lattice E2 = +0.65877   theory (3/2)(JAB+JBC)P sum|phi|^2(1-(grad n)^2/4) = +0.65875
+  J_CA=0.4  P=+0.0200   lattice E2 = +0.24401   theory (3/2)(JAB+JBC)P sum|phi|^2(1-(grad n)^2/4) = +0.24398
+  J_CA=0.405  P=+0.0115   lattice E2 = +0.14028   theory (3/2)(JAB+JBC)P sum|phi|^2(1-(grad n)^2/4) = +0.14029

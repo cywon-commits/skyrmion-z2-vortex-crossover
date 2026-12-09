@@ -1,0 +1,16 @@
+P=0: pure quadratic energy of holomorphic field (should vanish), absolute / phi0^2
+  L=600 t=0.0: dE/phi0^2 = -0.00114
+  L=600 t=1.0: dE/phi0^2 = -0.03839
+  L=600 t=2.0: dE/phi0^2 = -0.07535
+  L=900 t=0.0: dE/phi0^2 = -0.00221
+  L=900 t=1.0: dE/phi0^2 = +0.00210
+  L=900 t=2.0: dE/phi0^2 = +0.00652
+P<0: (lattice - analytic) in E_cond units
+  P=-0.0002 L=600 t=0.0: lattice    227.80 analytic   228.54 diff    -0.74   diff*E_cond/phi0^2 = -0.00019
+  P=-0.0002 L=600 t=1.0: lattice     52.26 analytic   195.89 diff  -143.63   diff*E_cond/phi0^2 = -0.03662
+  P=-0.0002 L=900 t=0.0: lattice    224.51 analytic   228.54 diff    -4.03   diff*E_cond/phi0^2 = -0.00103
+  P=-0.0002 L=900 t=1.0: lattice    211.58 analytic   195.89 diff   +15.69   diff*E_cond/phi0^2 = +0.00400
+  P=-0.0001 L=600 t=0.0: lattice    225.77 analytic   228.54 diff    -2.77   diff*E_cond/phi0^2 = -0.00035
+  P=-0.0001 L=600 t=1.0: lattice    -94.78 analytic   195.89 diff  -290.67   diff*E_cond/phi0^2 = -0.03706
+  P=-0.0001 L=900 t=0.0: lattice    218.71 analytic   228.54 diff    -9.83   diff*E_cond/phi0^2 = -0.00125
+  P=-0.0001 L=900 t=1.0: lattice    223.28 analytic   195.89 diff   +27.39   diff*E_cond/phi0^2 = +0.00349

@@ -1,0 +1,22 @@
+== mirror: J_AB=1.0 J_BC=1.0  d=0.4 h=0.25 ;  bulk up-up-down state unstable for J_CA > 0.5417  (P=0 at 0.5000)
+  J_CA=0.4000  R_A,B,C=4.81 5.14 4.81  nz_far=1.000 nz_min=-0.987  kappa_bg=0.0000 max=0.0427  sepAC=0.000
+  J_CA=0.4500  R_A,B,C=4.64 4.81 4.64  nz_far=1.000 nz_min=-0.986  kappa_bg=0.0000 max=0.0693  sepAC=0.000
+  J_CA=0.5000  R_A,B,C=4.73 4.90 4.64  nz_far=1.000 nz_min=-0.990  kappa_bg=0.0000 max=0.6157  sepAC=0.516
+  J_CA=0.5200  R_A,B,C=4.73 4.90 4.81  nz_far=1.000 nz_min=-0.996  kappa_bg=0.0000 max=0.7916  sepAC=1.276
+  J_CA=0.5350  R_A,B,C=5.46 5.68 5.46  nz_far=1.000 nz_min=-0.999  kappa_bg=0.0002 max=0.8723  sepAC=2.104
+  J_CA=0.5450  R_A,B,C=14.41 14.83 14.38  nz_far=0.975 nz_min=-1.000  kappa_bg=0.3535 max=0.9160  sepAC=37.586  zeros at r/R=2.09, 2.06 angle=118 deg
+  J_CA=0.5550  R_A,B,C=18.12 18.75 18.21  nz_far=0.803 nz_min=-1.000  kappa_bg=0.6192 max=0.9369  sepAC=3.027  zeros at r/R=1.29, 2.14 angle=145 deg
+  J_CA=0.5700  R_A,B,C=20.46 21.03 20.40  nz_far=0.613 nz_min=-1.000  kappa_bg=0.7231 max=0.9603  sepAC=14.147  zeros at r/R=1.52, 0.98 angle=151 deg
+  J_CA=0.5850  R_A,B,C=20.96 21.52 20.90  nz_far=0.580 nz_min=-1.000  kappa_bg=0.8052 max=0.9767  sepAC=2.554  zeros at r/R=0.86, 1.56 angle=27 deg
+  J_CA=0.6000  R_A,B,C=21.48 21.90 21.37  nz_far=0.535 nz_min=-1.000  kappa_bg=0.8721 max=0.9880  sepAC=64.737  zeros at r/R=0.77, 1.59 angle=1 deg
+== generic: J_AB=1.0 J_BC=0.7  d=0.4 h=0.25 ;  bulk up-up-down state unstable for J_CA > 0.4520  (P=0 at 0.4118)
+  J_CA=0.3320  R_A,B,C=4.36 4.36 3.86  nz_far=1.000 nz_min=-0.981  kappa_bg=0.0000 max=0.2078  sepAC=0.000
+  J_CA=0.3720  R_A,B,C=4.36 4.36 3.40  nz_far=1.000 nz_min=-0.979  kappa_bg=0.0000 max=0.3700  sepAC=0.000
+  J_CA=0.4120  R_A,B,C=4.81 4.36 2.88  nz_far=1.000 nz_min=-0.986  kappa_bg=0.0000 max=0.6929  sepAC=0.001
+  J_CA=0.4320  R_A,B,C=5.46 4.55 3.15  nz_far=1.000 nz_min=-1.000  kappa_bg=0.0002 max=0.8284  sepAC=0.000
+  J_CA=0.4440  R_A,B,C=5.46 5.06 3.15  nz_far=1.000 nz_min=-1.000  kappa_bg=0.0013 max=0.8844  sepAC=0.000
+  J_CA=0.4560  R_A,B,C=6.68 5.75 3.15  nz_far=0.999 nz_min=-1.000  kappa_bg=0.2427 max=0.9266  sepAC=0.057  zeros at r/R=0.00, 2.17 angle=72 deg
+  J_CA=0.4640  R_A,B,C=16.06 14.03 9.54  nz_far=0.962 nz_min=-0.973  kappa_bg=0.5423 max=0.9911  sepAC=24.099  zeros at r/R=2.11, 2.16 angle=77 deg
+  J_CA=0.4740  R_A,B,C=16.89 14.41 9.75  nz_far=0.947 nz_min=-0.971  kappa_bg=0.6361 max=0.9964  sepAC=22.628  zeros at r/R=1.85, 1.11 angle=16 deg
+  J_CA=0.4870  R_A,B,C=17.54 14.92 9.27  nz_far=0.932 nz_min=-0.983  kappa_bg=0.7123 max=0.9998  sepAC=19.679  zeros at r/R=0.04, 2.13 angle=66 deg
+  J_CA=0.5020  R_A,B,C=20.52 17.06 9.84  nz_far=0.840 nz_min=-0.985  kappa_bg=0.8216 max=1.0000  sepAC=19.551  zeros at r/R=0.66, 2.17 angle=109 deg
