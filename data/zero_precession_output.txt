@@ -1,0 +1,12 @@
+python3 zero_precession.py 0.56 11 3.5 0.01 300 5
+g=0.56 c=0.8929 R=11.0 Rd=55 N=10973 rho*=6.35  G_v=0.5182 rho_e=0.0656 alpha=0.01
+  t=   0.0-  72.0: rho= 4.224  dphi/dt measured=-0.00963  |predicted|=0.01135 (sign of F_r: +1)  ratio=0.849  |cm|=0.06
+  t=  74.0- 146.0: rho= 4.424  dphi/dt measured=-0.00865  |predicted|=0.00953 (sign of F_r: +1)  ratio=0.908  |cm|=0.02
+  t= 148.0- 220.0: rho= 4.643  dphi/dt measured=-0.00549  |predicted|=0.00781 (sign of F_r: +1)  ratio=0.703  |cm|=0.01
+  t= 222.0- 294.0: rho= 4.559  dphi/dt measured=-0.00826  |predicted|=0.00844 (sign of F_r: +1)  ratio=0.979  |cm|=0.14
+python3 zero_precession.py 0.56 11 10 0.01 300 5
+g=0.56 c=0.8929 R=11.0 Rd=55 N=10973 rho*=6.35  G_v=0.5182 rho_e=0.0656 alpha=0.01
+  t=   0.0-  72.0: rho= 9.517  dphi/dt measured=+0.00299  |predicted|=0.00260 (sign of F_r: -1)  ratio=1.150  |cm|=0.03
+  t=  74.0- 146.0: rho= 9.895  dphi/dt measured=+0.00284  |predicted|=0.00268 (sign of F_r: -1)  ratio=1.062  |cm|=0.21
+  t= 148.0- 220.0: rho=10.447  dphi/dt measured=+0.00283  |predicted|=0.00274 (sign of F_r: -1)  ratio=1.033  |cm|=0.13
+  t= 222.0- 294.0: rho=10.496  dphi/dt measured=+0.00243  |predicted|=0.00274 (sign of F_r: -1)  ratio=0.886  |cm|=0.15

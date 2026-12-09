@@ -357,6 +357,9 @@ scripts/   figs.py                    위상결함·텍스처 개념도 (fig1–
            internal_modes.py          6절 (fig10)
            mode_budget.py             7절 (fig11)
            radial_mode.py             8절 (fig12)
+           zero_precession.py         캔팅 영점의 자이로 계수 G_v = 4πS(1−c)/A_c 점검: 고정된 스커미온 위에서
+                                      영점 쌍의 세차율을 LL 동역학으로 재어 예측과 비교
+                                      (인자: g R ρ0 α T Rd/R; data/zero_precession_*)
            ground_state_check.py      고전 바닥상태 점검: 무작위 초기조건 최소화로 공면/공선 두 상뿐이고
                                       단위포 주기임을 확인 (data/ground_state_check_output.txt)
 figures/   fig1–fig12
