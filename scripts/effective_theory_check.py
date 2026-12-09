@@ -6,8 +6,8 @@ so that along the soft direction
     source  -h (J_BC - J_AB) z_perp . phi          (Zeeman; no gradients)
 and, with F1 = (3/4) J_CA (J_BC - J_AB) phi . (lap n)_perp and the equation of the texture (3/2) J_S (lap n)_perp = -h z_perp,
     total source   Sigma z_perp . phi ,   Sigma = -h (J_BC - J_AB) [1 + J_CA / (2 J_S)] ,   J_S = J_AB + J_BC - J_CA .
-The induced canting phi_1 ~ Sigma / mass is O(delta) with no power of d, and the quartic term u |phi|^4, u = (3/4)(J_AB + J_BC)^2 T,
-raises the mass of the transverse fluctuation eta by  2 u phi_1^2 + 4 u (phi_1 . eta_hat)^2 :  Delta P* ~ -delta^2 d^0.
+The induced canting phi_1 ~ Sigma / mass is O(delta) with no power of d, and the quartic term (u/2) |phi|^4, u = (3/4)(J_AB + J_BC)^2 T,
+raises the mass of the transverse fluctuation eta by  u phi_1^2 + 2 u (phi_1 . eta_hat)^2 :  Delta P* ~ -delta^2 d^0.
   source : radial profile of the antisymmetric force on a mirror-line state when the couplings are made asymmetric, versus Sigma sin(theta)
   shift  : induced phi_1(r) in relaxed asymmetric states, and the predicted shift of the onset versus the measured one
 Run from scripts/ : python3 effective_theory_check.py source|shift ; writes data/effective_theory_*.csv"""
@@ -64,7 +64,7 @@ def _shift(a):
     for lo in np.arange(0, 24, 1.0):
         sA = (M.sub == 0) & (r >= lo) & (r < lo + 1); sC = (M.sub == 2) & (r >= lo) & (r < lo + 1)
         if sA.sum() and sC.sum(): rc.append((r[sA].mean() + r[sC].mean()) / 2); pc.append((theta[sA].mean() - theta[sC].mean()) / (J[0] + J[1]))
-    phi1 = np.interp(r, rc, pc); uq = 0.75 * (J[0] + J[1]) ** 2 * J[0] * J[1] * J[2]; m = M.sub != 1; uu = (u * u).sum(-1); ut = (u * that).sum(-1) ** 2
+    phi1 = np.interp(r, rc, pc); uq = 0.5 * 0.75 * (J[0] + J[1]) ** 2 * J[0] * J[1] * J[2]; m = M.sub != 1; uu      # u/2 = (u * u).sum(-1); ut = (u * that).sum(-1) ** 2
     dlam = (uq * phi1 ** 2 * (2 * uu + 4 * ut))[m].sum() / uu.sum(); dperp = (uq * phi1 ** 2 * 2 * uu)[m].sum() / uu.sum(); i = int(np.argmax(np.abs(pc))); p1, rg = np.array(pc), np.array(rc)
     fpar = ut[m].sum() / uu[m].sum()
     out = dict(d=d, h=h, delta=dl, P=P, phi1_max=p1[i], r_max=rg[i], phi1_over_delta=p1[i] / dl, E_shift_mode=Es, fraction_along_theta=fpar, dlam_quartic=dlam, dlam_perp_only=dperp, dP_predicted=-dlam / 2.9, dP_measured=Ps - PSTAR[(d, h)][0.0])
