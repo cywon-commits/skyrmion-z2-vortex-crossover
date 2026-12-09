@@ -98,6 +98,42 @@ def branch():
     save('generic_followup_branch.csv', rows)
 
 
+def _line(P):
+    d, h = 0.4, 0.25; Sb = None; out = []
+    for Pq in [0.03, 0.0] + list(np.arange(-0.03, P - 1e-9, -0.03)):          # separated branch at delta = 0.07
+        Mq = Model(go.L, (1.07, 0.93, (1 - 0.07 ** 2 - Pq) / 2), d, h); Sb = Mq.relax(Mq.init(R=5.) if Sb is None else Sb, sweeps=15000, tol=1e-14)
+    for delta in (0.08, 0.085, 0.09):
+        M = Model(go.L, (1 + delta, 1 - delta, (1 - delta ** 2 - P) / 2), d, h)
+        Sb = M.relax(Sb, sweeps=20000, tol=1e-14); rb, _ = measure(M, Sb); Ss = M.relax(M.init(R=5.), sweeps=20000, tol=1e-14); rs, _ = measure(M, Ss)
+        out.append(dict(delta=delta, P=P, sep_continued=rb['sep_AC'], E_continued=M.energy(Sb), sep_fresh=rs['sep_AC'], E_fresh=M.energy(Ss)))
+        q = out[-1]; print(f'P={P:+.2f} delta={delta}: continued sep={q["sep_continued"]:.4f} | fresh sep={q["sep_fresh"]:.4f} | dE={q["E_continued"] - q["E_fresh"]:+.2e}', flush=True)
+    return out
+
+
+def line():
+    """edge of the strip, d = 0.4, h = 0.25: separated branch continued from delta = 0.07 versus the symmetric state"""
+    with Pool(os.cpu_count()) as pool: rows = sum(pool.map(_line, [0.0, -0.03, -0.06]), [])
+    save('generic_followup_line.csv', rows)
+
+
+def _s(a):
+    delta, h = a; d = 0.4; P0 = 1 - delta ** 2; Pb = P0 - 2 * brentq(lambda x: hminus((1 + delta, 1 - delta, x)) - h, 0.2, 1 - delta - 1e-6); S = None; out = []
+    for P in [0.03, 0.0] + list(np.arange(Pb + 0.048, Pb - 1e-9, -0.006)):
+        M = Model(go.L, (1 + delta, 1 - delta, (P0 - P) / 2), d, h)
+        if S is None: S = M.init(R=5.)
+        S = M.relax(S, sweeps=15000, tol=1e-12); res, _ = measure(M, S); R, asp = shape(M, S)
+        out.append(dict(delta=delta, h=h, P=P, P_bulk=Pb, R_B=R, aspect=asp, sep_AC=res['sep_AC'], kappa_max=res['kappa_max']))
+        print(f'delta={delta} h={h} P={P:+.3f} (bulk {Pb:+.3f}): R_B={R:.2f} aspect={asp:.2f} sep_AC={res["sep_AC"]:.3f}', flush=True)
+        if asp > 2 or R > 10: break
+    return out
+
+
+def stripout():
+    """inside the strip: where does the separated skyrmion elongate into a stripe, relative to the bulk transition?"""
+    with Pool(os.cpu_count()) as pool: rows = sum(pool.map(_s, [(0.0, 0.25), (0.06, 0.25), (0.0, 0.35), (0.06, 0.35)]), [])
+    save('generic_followup_stripout.csv', rows)
+
+
 def figure():
     """fig14: onset versus asymmetry for five (d, h), scaled by d, and the separation inside the strip (reads ../data when run after filing)"""
     import pandas as pd, matplotlib
@@ -120,4 +156,4 @@ def figure():
 
 
 if __name__ == '__main__':
-    {'width': width, 'edge': edge, 'expand': expand, 'reentry': reentry, 'branch': branch, 'fig': figure}[sys.argv[1]]()
+    {'width': width, 'edge': edge, 'expand': expand, 'reentry': reentry, 'branch': branch, 'line': line, 'stripout': stripout, 'fig': figure}[sys.argv[1]]()
