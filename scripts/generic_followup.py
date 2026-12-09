@@ -103,7 +103,7 @@ def figure():
     import pandas as pd, matplotlib
     matplotlib.use('Agg'); import matplotlib.pyplot as plt
     plt.rcParams.update({'font.size': 10, 'mathtext.fontset': 'cm', 'savefig.dpi': 170, 'savefig.bbox': 'tight'})
-    D = 'data/' if os.path.exists('data/generic_followup_width.csv') else '../data/'
+    D = 'data/' if os.path.exists('data/generic_onset_summary.csv') else '../data/'
     s = pd.concat([pd.read_csv(D + 'generic_onset_summary.csv', skiprows=1), pd.read_csv(D + 'generic_followup_width.csv')]); s = s[s.status == 'onset']
     fig, axs = plt.subplots(1, 3, figsize=(16.5, 4.8), constrained_layout=True); mk = {0.14: 'v', 0.25: 'o', 0.35: 's', 0.39: '^', 0.5625: 'D'}
     for (d, h), g in s.groupby(['d', 'h']):
