@@ -25,10 +25,10 @@ def point(d, h, delta, JCA, S):
     return S, res, (cant[0] if cant else np.nan), w
 
 
-def scan(d, h, delta, rows):
+def scan(d, h, delta, rows, P_start=0.10, P_stop=-1.0):
     P0 = 1 - delta ** 2; Jb = brentq(lambda x: hminus((1 + delta, 1 - delta, x)) - h, 0.2, 1 - delta - 1e-6)   # bulk transition
-    Pb = P0 - 2 * Jb; S = None; pts = []; step = 0.02; P = 0.10; fine = False; status = 'no onset down to P_last'
-    while P > Pb + 0.004:
+    Pb = P0 - 2 * Jb; S = None; pts = []; step = 0.02; P = P_start; fine = False; status = 'no onset down to P_last'
+    while P > max(Pb + 0.004, P_stop):
         Sprev = None if S is None else S.copy()
         S, res, lam, w = point(d, h, delta, (P0 - P) / 2, S)
         broken = res['sep_AC'] > 0.03 or not np.isfinite(lam) or lam < 0
