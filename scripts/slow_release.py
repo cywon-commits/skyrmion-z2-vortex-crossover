@@ -6,12 +6,14 @@ clean     : no pins at all.  B,C relaxed by L-BFGS from the London ansatz at +-r
             then run at alpha = 0 for T_quiet (is the equilibrium still?), then a weak field h_k along n on the two sites nearest
             the zeros for t_k (a small kick), then a free run.
 usage: python3 slow_release.py g R rho0 ramp T_r T_free [Rd/R=5]
-       python3 slow_release.py g R rho0 clean T_quiet T_free [Rd/R=5] [h_k=0.3] [t_k=20]"""
+       python3 slow_release.py g R rho0 clean T_quiet T_free [Rd/R=5] [h_k=0.3] [t_k=20] [offx offy]
+(offx, offy: position of the skyrmion centre relative to the lattice, default 0.31 0.17)"""
 import numpy as np, sys
 from defect_dyn_common import *
 g,R,rho0=[float(v) for v in sys.argv[1:4]]; mode=sys.argv[4]; Ta=float(sys.argv[5]); Tf=float(sys.argv[6])
 k=float(sys.argv[7]) if len(sys.argv)>7 else 5.
-D=Disk(g,k*R); P=predict(g,R,k*R); n=bp(D.pos,R); mov=D.sub!=0; dt=0.04; ns=25
+off=(float(sys.argv[10]),float(sys.argv[11])) if len(sys.argv)>11 else (0.31,0.17)
+D=Disk(g,k*R,off=off); P=predict(g,R,k*R); n=bp(D.pos,R); mov=D.sub!=0; dt=0.04; ns=25
 zs=[rho0+0j,-rho0+0j]; S=D.ansatz(R,zs); rec=[]; t=0.
 def site_field(idx,h):
     he=np.zeros_like(n); he[idx]=h*n[idx]; return he
@@ -43,7 +45,7 @@ else:
 t0=t
 while t<t0+Tf:
     note(2); S=D.run(S,mov,dt,0.,ns); t+=ns*dt
-rec=np.array(rec); tag=f"g{g}_R{R:g}_rho{rho0:g}_{mode}{Ta:g}_Rd{k:g}R"
+rec=np.array(rec); tag=f"g{g}_R{R:g}_rho{rho0:g}_{mode}{Ta:g}_Rd{k:g}R"+("" if off==(0.31,0.17) else f"_off{off[0]:g}_{off[1]:g}")
 np.savetxt(f"slow_{tag}.csv",rec,delimiter=",",header="t,phase,x1,y1,x2,y2,E,Sn_BC",comments="",fmt="%.8g")
 def stats(sel,label):
     f=rec[sel]
