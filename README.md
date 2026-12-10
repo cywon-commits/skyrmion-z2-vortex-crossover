@@ -464,3 +464,7 @@ data/      각 스크립트의 출력과 4절의 스핀 배열
 ```
 
 스크립트는 `scripts/` 폴더에서 실행하며 그림과 `data/`를 현재 폴더에 씁니다. 필요 패키지: numpy, scipy, matplotlib.
+
+## 발표 자료 그림
+
+`presentation/deck_figures.py` (모식도와 격자 상태 그림, 저장소의 `data/`만 읽음), `presentation/deck_equations.py` (수식 그림). `presentation/`에서 실행하면 PNG가 그 폴더에 생긴다. 발표 자료(Claude Slides) 12장에 쓰인 그림이다.
