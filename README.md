@@ -483,3 +483,7 @@ Landau–Lifshitz 적분은 `scripts/llcore.c`(처음 실행할 때 자동으로
   짝을 이루는 모드는 아직 정하지 못했다. 예전의 \"9.5 → 10.5 표류\"는 이 진동의 일부다.
 - **축을 풀었을 때의 수축.** g = 0.56, R = 11에서 A도 움직이게 하면 R이 600 동안 10.8 → 8.4로 준다. α = 0, 0.01, 0.05에서 같다(보존적 수축, τ_c ≈ 2.1×10³).
   고정된 영점 위 자이로 공명의 주기 2π/ω_X ≈ 3.3×10³보다 짧다.
+
+## 결함 동역학 발표 자료 그림
+
+`presentation/dynamics_deck_figures.py` (`data/defect_dynamics/`만 읽음): 자이로 결합 분배와 영점 쌍 세차를 다룬 한국어 발표 자료(Claude Slides, 10장)의 그림 11개. `python3 dynamics_deck_figures.py <출력 폴더>`. 한글 글꼴 Noto Sans CJK KR 필요.
