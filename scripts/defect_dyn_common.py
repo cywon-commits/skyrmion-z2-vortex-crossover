@@ -10,7 +10,7 @@ def _lib():
     if not os.path.exists(so) or os.path.getmtime(so)<os.path.getmtime(src):
         subprocess.check_call(["gcc","-O3","-march=native","-fopenmp","-shared","-fPIC",src,"-o",so,"-lm"])
     L=ctypes.CDLL(so); P=np.ctypeslib.ndpointer
-    L.run.argtypes=[ctypes.c_int,P(np.int32),P(np.float64),P(np.uint8),P(np.float64),ctypes.c_double,ctypes.c_double,ctypes.c_int]
+    L.run.argtypes=[ctypes.c_int,P(np.int32),P(np.float64),P(np.uint8),ctypes.c_void_p,P(np.float64),ctypes.c_double,ctypes.c_double,ctypes.c_int]
     return L
 def unit(v): return v/np.linalg.norm(v,axis=-1)[...,None]
 def bp(pos,R,X=(0.,0.)):
@@ -63,8 +63,10 @@ class Disk:
         r=minimize(f,S[idx].ravel(),jac=True,method="L-BFGS-B",options=dict(maxiter=maxit,maxfun=2*maxit,gtol=gtol,ftol=1e-17,maxcor=40))
         St[idx]=unit(r.x.reshape(-1,3)); H=s.Jm@St; t=H-np.sum(H*St,1)[:,None]*St
         return St,float(np.abs(t[idx]).max())
-    def run(s,S,mov,dt,alpha,nsteps):
-        S=np.ascontiguousarray(S); s.lib.run(s.N,np.ascontiguousarray(s.nbr.ravel()),np.ascontiguousarray(s.w.ravel()),np.ascontiguousarray(mov.astype(np.uint8)),S,dt,alpha,nsteps); return S
+    def run(s,S,mov,dt,alpha,nsteps,hext=None):
+        S=np.ascontiguousarray(S); he=None if hext is None else np.ascontiguousarray(hext,dtype=np.float64)
+        s.lib.run(s.N,np.ascontiguousarray(s.nbr.ravel()),np.ascontiguousarray(s.w.ravel()),np.ascontiguousarray(mov.astype(np.uint8)),
+                  None if he is None else he.ctypes.data,S,dt,alpha,nsteps); return S
     def local_n(s,S):
         """Collinear axis seen by each site: minus the mean of the neighbouring A spins (A sites: -S itself)."""
         isA=(s.sub==0); acc=np.zeros_like(S)
