@@ -1,0 +1,224 @@
+## static_gyro.py (2026-12-10)
+g=0.52 c=0.9615 R=11.0 Rd=55 N=10973 xi_e=1.803 rho*=6.35 max residual torque=6.2e-07
+  G^A=+4.6497 G^B=-4.4776 G^C=-4.5036  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.9316   London, zeros pinned: 2c = 1.9231   zeros carried along: 2
+  G_X/(-G^A) = 0.9316   prediction 2c-1 = 0.9231
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.1536
+    r_c=2.5: +0.4593
+    r_c=3.5: +0.7406
+    r_c=4.5: +0.8775
+    r_c=5.5: +0.9538
+  core fit to the GL vortex profile: xi=1.66  (formula 1.80)
+g=0.53 c=0.9434 R=11.0 Rd=55 N=10973 xi_e=1.486 rho*=6.35 max residual torque=1.6e-07
+  G^A=+4.6497 G^B=-4.3913 G^C=-4.4255  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.8962   London, zeros pinned: 2c = 1.8868   zeros carried along: 2
+  G_X/(-G^A) = 0.8962   prediction 2c-1 = 0.8868
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.1865
+    r_c=2.5: +0.5426
+    r_c=3.5: +0.8159
+    r_c=4.5: +0.9244
+    r_c=5.5: +0.9781
+  core fit to the GL vortex profile: xi=1.42  (formula 1.49)
+g=0.56 c=0.8929 R=11.0 Rd=55 N=10973 xi_e=1.080 rho*=6.35 max residual torque=2.1e-07
+  G^A=+4.6497 G^B=-4.1807 G^C=-4.1714  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.7963   London, zeros pinned: 2c = 1.7857   zeros carried along: 2
+  G_X/(-G^A) = 0.7963   prediction 2c-1 = 0.7857
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2519
+    r_c=2.5: +0.6853
+    r_c=3.5: +0.9125
+    r_c=4.5: +0.9707
+    r_c=5.5: +0.9963
+  core fit to the GL vortex profile: xi=1.10  (formula 1.08)
+g=0.6 c=0.8333 R=11.0 Rd=55 N=10973 xi_e=0.866 rho*=6.35 max residual torque=4.2e-07
+  G^A=+4.6497 G^B=-3.3813 G^C=-4.4208  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.6780   London, zeros pinned: 2c = 1.6667   zeros carried along: 2
+  G_X/(-G^A) = 0.6780   prediction 2c-1 = 0.6667
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2796
+    r_c=2.5: +0.7939
+    r_c=3.5: +0.9706
+    r_c=4.5: +0.9928
+    r_c=5.5: +1.0017
+  core fit to the GL vortex profile: xi=0.92  (formula 0.87)
+g=0.65 c=0.7692 R=11.0 Rd=55 N=10973 xi_e=0.736 rho*=6.35 max residual torque=2.5e-07
+  G^A=+4.6497 G^B=-3.8949 G^C=-3.3078  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.5491   London, zeros pinned: 2c = 1.5385   zeros carried along: 2
+  G_X/(-G^A) = 0.5491   prediction 2c-1 = 0.5385
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.3384
+    r_c=2.5: +0.8634
+    r_c=3.5: +0.9934
+    r_c=4.5: +0.9999
+    r_c=5.5: +1.0073
+  core fit to the GL vortex profile: xi=0.82  (formula 0.74)
+g=0.56 c=0.8929 R=16.0 Rd=80 N=23217 xi_e=1.080 rho*=9.24 max residual torque=5.5e-07
+  G^A=+4.6504 G^B=-4.1976 G^C=-4.1345  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.7917   London, zeros pinned: 2c = 1.7857   zeros carried along: 2
+  G_X/(-G^A) = 0.7917   prediction 2c-1 = 0.7857
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2009
+    r_c=2.5: +0.6746
+    r_c=3.5: +0.8816
+    r_c=4.5: +0.9494
+    r_c=5.5: +0.9716
+  core fit to the GL vortex profile: xi=1.12  (formula 1.08)
+g=0.53 c=0.9434 R=16.0 Rd=80 N=23217 xi_e=1.486 rho*=9.24 max residual torque=6.0e-07
+  G^A=+4.6504 G^B=-4.4272 G^C=-4.3720  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.8922   London, zeros pinned: 2c = 1.8868   zeros carried along: 2
+  G_X/(-G^A) = 0.8922   prediction 2c-1 = 0.8868
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.1335
+    r_c=2.5: +0.5175
+    r_c=3.5: +0.7681
+    r_c=4.5: +0.8817
+    r_c=5.5: +0.9370
+  core fit to the GL vortex profile: xi=1.47  (formula 1.49)
+g=0.56 c=0.8929 R=22.0 Rd=110 N=43893 xi_e=1.080 rho*=12.70 max residual torque=6.6e-07
+  G^A=+4.6507 G^B=-4.1772 G^C=-4.1431  (4pi/A_c=4.8368; disk holds -0.962 of it)
+  (G^B+G^C)/(-G^A) = 1.7891   London, zeros pinned: 2c = 1.7857   zeros carried along: 2
+  G_X/(-G^A) = 0.7891   prediction 2c-1 = 0.7857
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2659
+    r_c=2.5: +0.6817
+    r_c=3.5: +0.8679
+    r_c=4.5: +0.9335
+    r_c=5.5: +0.9662
+  core fit to the GL vortex profile: xi=1.13  (formula 1.08)
+g=0.56 c=0.8929 R=11.0 Rd=55 N=10973 xi_e=1.080 rho*=6.35 max residual torque=2.1e-07
+  G^A=+4.6505 G^B=-4.1809 G^C=-4.1724  (4pi/A_c=4.8368; disk holds -0.961 of it)
+  (G^B+G^C)/(-G^A) = 1.7962   London, zeros pinned: 2c = 1.7857   zeros carried along: 2
+  G_X/(-G^A) = 0.7962   prediction 2c-1 = 0.7857
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2519
+    r_c=2.5: +0.6853
+    r_c=3.5: +0.9125
+    r_c=4.5: +0.9707
+    r_c=5.5: +0.9963
+  core fit to the GL vortex profile: xi=1.10  (formula 1.08)
+g=0.56 c=0.8929 R=11.0 Rd=88 N=28084 xi_e=1.080 rho*=6.35 max residual torque=5.2e-06
+  G^A=+4.7613 G^B=-4.2928 G^C=-4.2559  (4pi/A_c=4.8368; disk holds -0.984 of it)
+  (G^B+G^C)/(-G^A) = 1.7954   London, zeros pinned: 2c = 1.7857   zeros carried along: 2
+  G_X/(-G^A) = 0.7954   prediction 2c-1 = 0.7857
+  solid angle around one zero, sum_tri[Omega_B+Omega_C-2c Omega_n]/(4pi(1-c))  (-> 1):
+    r_c=1.5: +0.2383
+    r_c=2.5: +0.7023
+    r_c=3.5: +0.9077
+    r_c=4.5: +0.9892
+    r_c=5.5: +1.0054
+  core fit to the GL vortex profile: xi=1.08  (formula 1.08)
+
+## drift_diagnostic.py (d1)
+g0.56_R11_rho10_a0_Rd5R_pin: N=10973 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=3.1e-06  periods: cm 902
+  t=     0-   249: rho= 9.302 rho1= 9.275 rho2= 9.332 |cm|=0.089  dphi/dt=+0.00259 |pred|=0.00254 ratio=1.020  dE=-6.86e-07 dSz=+1.770
+  t=   250-   499: rho= 7.995 rho1= 7.861 rho2= 8.135 |cm|=0.179  dphi/dt=+0.00238 |pred|=0.00185 ratio=1.283  dE=-2.06e-06 dSz=+3.910
+  t=   500-   749: rho= 8.928 rho1= 8.846 rho2= 9.017 |cm|=0.202  dphi/dt=+0.00244 |pred|=0.00241 ratio=1.014  dE=-3.44e-06 dSz=+2.483
+  t=   750-   999: rho= 9.600 rho1= 9.227 rho2=10.011 |cm|=0.644  dphi/dt=+0.00247 |pred|=0.00262 ratio=0.943  dE=-4.81e-06 dSz=+2.142
+  t=  1000-  1249: rho= 7.997 rho1= 6.940 rho2= 9.106 |cm|=1.225  dphi/dt=+0.00199 |pred|=0.00186 ratio=1.070  dE=-6.19e-06 dSz=+5.290
+  t=  1250-  1499: rho= 6.586 rho1= 5.299 rho2= 7.901 |cm|=1.334  dphi/dt=-0.00040 |pred|=0.00002 ratio=25.081  dE=-7.56e-06 dSz=+7.059
+  t=  1500-  1749: rho= 6.079 rho1= 6.787 rho2= 5.480 |cm|=1.071  dphi/dt=-0.00173 |pred|=0.00121 ratio=1.424  dE=-8.93e-06 dSz=+7.306
+  t=  1750-  1999: rho= 7.128 rho1= 8.648 rho2= 5.621 |cm|=1.496  dphi/dt=+0.00102 |pred|=0.00091 ratio=1.131  dE=-1.03e-05 dSz=+5.980
+
+## drift_diagnostic.py (d2)
+g0.56_R11_rho10_a0.01_Rd5R_pin: N=10973 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=3.1e-06  periods: cm 902
+  t=     0-   249: rho= 9.216 rho1= 9.197 rho2= 9.239 |cm|=0.077  dphi/dt=+0.00256 |pred|=0.00251 ratio=1.019  dE=-4.03e-02 dSz=+1.173
+  t=   250-   499: rho= 7.931 rho1= 7.791 rho2= 8.079 |cm|=0.236  dphi/dt=+0.00223 |pred|=0.00180 ratio=1.240  dE=-5.77e-02 dSz=+0.901
+  t=   500-   749: rho= 8.963 rho1= 9.050 rho2= 8.879 |cm|=0.095  dphi/dt=+0.00213 |pred|=0.00242 ratio=0.881  dE=-6.27e-02 dSz=-1.258
+  t=   750-   999: rho= 8.404 rho1= 8.178 rho2= 8.635 |cm|=0.245  dphi/dt=+0.00191 |pred|=0.00214 ratio=0.893  dE=-6.72e-02 dSz=-0.517
+  t=  1000-  1249: rho= 6.774 rho1= 6.487 rho2= 7.080 |cm|=0.449  dphi/dt=+0.00114 |pred|=0.00034 ratio=3.372  dE=-6.89e-02 dSz=-0.802
+  t=  1250-  1499: rho= 6.112 rho1= 5.515 rho2= 6.720 |cm|=0.635  dphi/dt=-0.00065 |pred|=0.00113 ratio=0.574  dE=-6.94e-02 dSz=-1.732
+  t=  1500-  1749: rho= 5.461 rho1= 5.643 rho2= 5.298 |cm|=0.313  dphi/dt=-0.00311 |pred|=0.00331 ratio=0.937  dE=-7.10e-02 dSz=-1.776
+  t=  1750-  1999: rho= 5.790 rho1= 5.682 rho2= 5.908 |cm|=0.233  dphi/dt=-0.00213 |pred|=0.00209 ratio=1.018  dE=-7.38e-02 dSz=-1.372
+
+## drift_diagnostic.py (d3)
+g0.56_R11_rho10_a0.01_Rd5R_legacy: N=10973 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=nan  periods: cm 902
+  t=     0-   249: rho=10.023 rho1= 9.958 rho2=10.089 |cm|=0.082  dphi/dt=+0.00274 |pred|=0.00270 ratio=1.016  dE=-3.96e-02 dSz=-1.411
+  t=   250-   499: rho= 9.642 rho1= 9.774 rho2= 9.515 |cm|=0.180  dphi/dt=+0.00260 |pred|=0.00263 ratio=0.989  dE=-7.31e-02 dSz=-1.295
+  t=   500-   749: rho= 8.597 rho1= 8.812 rho2= 8.387 |cm|=0.225  dphi/dt=+0.00268 |pred|=0.00225 ratio=1.187  dE=-8.29e-02 dSz=-1.279
+  t=   750-   999: rho= 9.642 rho1= 9.997 rho2= 9.290 |cm|=0.374  dphi/dt=+0.00242 |pred|=0.00263 ratio=0.922  dE=-9.16e-02 dSz=-2.097
+  t=  1000-  1249: rho= 8.347 rho1= 9.289 rho2= 7.425 |cm|=0.987  dphi/dt=+0.00246 |pred|=0.00211 ratio=1.168  dE=-9.73e-02 dSz=-0.682
+  t=  1250-  1499: rho= 8.891 rho1=10.151 rho2= 7.674 |cm|=1.360  dphi/dt=+0.00213 |pred|=0.00239 ratio=0.892  dE=-1.02e-01 dSz=-2.550
+  t=  1500-  1749: rho= 8.762 rho1=11.002 rho2= 6.636 |cm|=2.376  dphi/dt=+0.00169 |pred|=0.00234 ratio=0.723  dE=-1.09e-01 dSz=-2.434
+  t=  1750-  1999: rho= 6.551 rho1= 8.747 rho2= 4.449 |cm|=2.222  dphi/dt=-0.00077 |pred|=0.00009 ratio=8.845  dE=-1.12e-01 dSz=-2.126
+
+## drift_diagnostic.py (d4)
+g0.56_R11_rho10_a0.05_Rd5R_pin: N=10973 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=3.1e-06  periods: cm 902
+  t=     0-   249: rho= 8.931 rho1= 8.989 rho2= 8.876 |cm|=0.050  dphi/dt=+0.00222 |pred|=0.00241 ratio=0.923  dE=-5.57e-02 dSz=+0.379
+  t=   250-   499: rho= 6.991 rho1= 6.955 rho2= 7.033 |cm|=0.052  dphi/dt=+0.00131 |pred|=0.00070 ratio=1.868  dE=-7.04e-02 dSz=-0.296
+  t=   500-   749: rho= 6.689 rho1= 6.577 rho2= 6.814 |cm|=0.128  dphi/dt=+0.00089 |pred|=0.00018 ratio=4.848  dE=-7.24e-02 dSz=-0.702
+  t=   750-   999: rho= 7.698 rho1= 7.381 rho2= 8.018 |cm|=0.332  dphi/dt=+0.00154 |pred|=0.00159 ratio=0.972  dE=-7.61e-02 dSz=-0.713
+  t=  1000-  1249: rho= 8.361 rho1= 8.116 rho2= 8.616 |cm|=0.262  dphi/dt=+0.00146 |pred|=0.00212 ratio=0.687  dE=-8.35e-02 dSz=-0.500
+  t=  1250-  1499: rho= 7.065 rho1= 6.948 rho2= 7.189 |cm|=0.120  dphi/dt=+0.00019 |pred|=0.00081 ratio=0.237  dE=-8.76e-02 dSz=-0.690
+  t=  1500-  1749: rho= 6.188 rho1= 6.083 rho2= 6.299 |cm|=0.129  dphi/dt=-0.00145 |pred|=0.00093 ratio=1.569  dE=-9.00e-02 dSz=-1.102
+  t=  1750-  1999: rho= 6.979 rho1= 7.064 rho2= 6.899 |cm|=0.206  dphi/dt=+0.00011 |pred|=0.00068 ratio=0.162  dE=-9.17e-02 dSz=-0.963
+
+## drift_diagnostic.py (d5)
+g0.56_R11_rho10_a0_Rd8R_pin: N=28084 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=5.6e-06  periods: cm 902
+  t=     0-   249: rho= 9.216 rho1= 9.218 rho2= 9.217 |cm|=0.021  dphi/dt=+0.00252 |pred|=0.00284 ratio=0.890  dE=-6.87e-07 dSz=+1.945
+  t=   250-   499: rho= 8.088 rho1= 8.063 rho2= 8.118 |cm|=0.090  dphi/dt=+0.00240 |pred|=0.00225 ratio=1.068  dE=-2.07e-06 dSz=+4.631
+  t=   500-   749: rho= 9.351 rho1= 9.386 rho2= 9.322 |cm|=0.031  dphi/dt=+0.00231 |pred|=0.00288 ratio=0.802  dE=-3.45e-06 dSz=+2.254
+  t=   750-   999: rho= 8.922 rho1= 8.928 rho2= 8.922 |cm|=0.040  dphi/dt=+0.00225 |pred|=0.00273 ratio=0.823  dE=-4.83e-06 dSz=+2.725
+  t=  1000-  1249: rho= 7.859 rho1= 7.909 rho2= 7.815 |cm|=0.078  dphi/dt=+0.00203 |pred|=0.00206 ratio=0.986  dE=-6.21e-06 dSz=+3.240
+  t=  1250-  1499: rho= 9.386 rho1= 9.274 rho2= 9.500 |cm|=0.116  dphi/dt=+0.00231 |pred|=0.00289 ratio=0.800  dE=-7.59e-06 dSz=-0.647
+  t=  1500-  1749: rho= 8.921 rho1= 8.827 rho2= 9.017 |cm|=0.090  dphi/dt=+0.00247 |pred|=0.00273 ratio=0.907  dE=-8.97e-06 dSz=-0.115
+  t=  1750-  1999: rho= 8.568 rho1= 8.374 rho2= 8.765 |cm|=0.204  dphi/dt=+0.00242 |pred|=0.00256 ratio=0.947  dE=-1.04e-05 dSz=+0.291
+
+## drift_diagnostic.py (d6)
+g0.56_R11_rho10_a0_Rd12R_pin: N=63209 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=6.7e-06  periods: cm 902
+  t=     0-   249: rho= 9.180 rho1= 9.196 rho2= 9.167 |cm|=0.016  dphi/dt=+0.00249 |pred|=0.00294 ratio=0.847  dE=-6.87e-07 dSz=+1.892
+  t=   250-   499: rho= 8.096 rho1= 8.081 rho2= 8.116 |cm|=0.078  dphi/dt=+0.00235 |pred|=0.00237 ratio=0.991  dE=-2.07e-06 dSz=+4.814
+  t=   500-   749: rho= 9.375 rho1= 9.406 rho2= 9.348 |cm|=0.038  dphi/dt=+0.00226 |pred|=0.00300 ratio=0.753  dE=-3.45e-06 dSz=+1.731
+  t=   750-   999: rho= 8.630 rho1= 8.864 rho2= 8.402 |cm|=0.255  dphi/dt=+0.00231 |pred|=0.00271 ratio=0.853  dE=-4.83e-06 dSz=+2.797
+  t=  1000-  1249: rho= 8.297 rho1= 8.613 rho2= 7.987 |cm|=0.299  dphi/dt=+0.00238 |pred|=0.00251 ratio=0.947  dE=-6.21e-06 dSz=+2.107
+  t=  1250-  1499: rho= 9.572 rho1= 9.905 rho2= 9.247 |cm|=0.348  dphi/dt=+0.00240 |pred|=0.00305 ratio=0.787  dE=-7.58e-06 dSz=-2.168
+  t=  1500-  1749: rho= 8.282 rho1= 8.834 rho2= 7.733 |cm|=0.561  dphi/dt=+0.00226 |pred|=0.00250 ratio=0.905  dE=-8.96e-06 dSz=+0.552
+  t=  1750-  1999: rho= 8.836 rho1= 9.503 rho2= 8.173 |cm|=0.657  dphi/dt=+0.00227 |pred|=0.00280 ratio=0.809  dE=-1.03e-05 dSz=-0.416
+
+## drift_diagnostic.py (d7)
+g0.56_R11_rho10_a0.01_Rd12R_pin: N=63209 xi_e=1.08 rho*=6.35 G_v=0.5182 start residual=6.7e-06  periods: cm 902
+  t=     0-   249: rho= 9.075 rho1= 9.126 rho2= 9.026 |cm|=0.061  dphi/dt=+0.00239 |pred|=0.00290 ratio=0.823  dE=-3.95e-02 dSz=+1.220
+  t=   250-   499: rho= 7.767 rho1= 7.634 rho2= 7.903 |cm|=0.143  dphi/dt=+0.00208 |pred|=0.00209 ratio=0.996  dE=-5.34e-02 dSz=+1.343
+  t=   500-   749: rho= 8.859 rho1= 9.044 rho2= 8.678 |cm|=0.184  dphi/dt=+0.00213 |pred|=0.00281 ratio=0.757  dE=-5.73e-02 dSz=-1.148
+  t=   750-   999: rho= 8.444 rho1= 8.486 rho2= 8.405 |cm|=0.068  dphi/dt=+0.00202 |pred|=0.00260 ratio=0.777  dE=-6.06e-02 dSz=+0.032
+  t=  1000-  1249: rho= 7.000 rho1= 7.065 rho2= 6.940 |cm|=0.071  dphi/dt=+0.00127 |pred|=0.00115 ratio=1.106  dE=-6.26e-02 dSz=-0.099
+  t=  1250-  1499: rho= 7.908 rho1= 7.922 rho2= 7.895 |cm|=0.017  dphi/dt=+0.00178 |pred|=0.00222 ratio=0.803  dE=-6.40e-02 dSz=-1.805
+  t=  1500-  1749: rho= 8.818 rho1= 8.966 rho2= 8.673 |cm|=0.143  dphi/dt=+0.00205 |pred|=0.00280 ratio=0.733  dE=-6.74e-02 dSz=-1.558
+  t=  1750-  1999: rho= 7.286 rho1= 7.413 rho2= 7.167 |cm|=0.269  dphi/dt=+0.00140 |pred|=0.00155 ratio=0.902  dE=-7.00e-02 dSz=+0.971
+
+## drift_diagnostic.py (e_0.53)
+g0.53_R11_rho10_a0_Rd5R_pin: N=10973 xi_e=1.49 rho*=6.35 G_v=0.2738 start residual=6.8e-07  periods: cm 928
+  t=     0-   199: rho=10.870 rho1=10.706 rho2=11.035 |cm|=0.166  dphi/dt=+0.00215 |pred|=0.00268 ratio=0.801  dE=-1.60e-07 dSz=+0.856
+  t=   200-   399: rho=11.137 rho1=10.911 rho2=11.365 |cm|=0.236  dphi/dt=+0.00207 |pred|=0.00268 ratio=0.773  dE=-4.82e-07 dSz=+2.909
+  t=   400-   599: rho= 8.838 rho1= 8.538 rho2= 9.143 |cm|=0.350  dphi/dt=+0.00210 |pred|=0.00230 ratio=0.913  dE=-8.04e-07 dSz=+4.714
+  t=   600-   799: rho= 7.126 rho1= 6.929 rho2= 7.326 |cm|=0.216  dphi/dt=+0.00122 |pred|=0.00088 ratio=1.395  dE=-1.12e-06 dSz=+3.720
+  t=   800-   999: rho= 6.830 rho1= 6.865 rho2= 6.800 |cm|=0.084  dphi/dt=+0.00117 |pred|=0.00042 ratio=2.758  dE=-1.45e-06 dSz=+2.978
+  t=  1000-  1199: rho= 7.651 rho1= 8.061 rho2= 7.242 |cm|=0.411  dphi/dt=+0.00146 |pred|=0.00150 ratio=0.973  dE=-1.77e-06 dSz=+3.861
+  t=  1200-  1399: rho= 9.786 rho1=10.406 rho2= 9.169 |cm|=0.631  dphi/dt=+0.00193 |pred|=0.00258 ratio=0.749  dE=-2.09e-06 dSz=+4.345
+  t=  1400-  1599: rho=11.254 rho1=12.111 rho2=10.415 |cm|=0.957  dphi/dt=+0.00208 |pred|=0.00268 ratio=0.776  dE=-2.41e-06 dSz=+3.286
+
+## drift_diagnostic.py (e_0.52)
+g0.52_R11_rho10_a0_Rd5R_pin: N=10973 xi_e=1.80 rho*=6.35 G_v=0.1860 start residual=7.0e-07  periods: cm 937
+  t=     0-   199: rho=11.062 rho1=11.011 rho2=11.114 |cm|=0.068  dphi/dt=+0.00185 |pred|=0.00265 ratio=0.698  dE=-7.82e-08 dSz=+0.694
+  t=   200-   399: rho=11.903 rho1=11.761 rho2=12.045 |cm|=0.145  dphi/dt=+0.00175 |pred|=0.00262 ratio=0.669  dE=-2.35e-07 dSz=+1.591
+  t=   400-   599: rho= 9.660 rho1= 9.539 rho2= 9.782 |cm|=0.119  dphi/dt=+0.00190 |pred|=0.00253 ratio=0.750  dE=-3.92e-07 dSz=+3.440
+  t=   600-   799: rho= 7.342 rho1= 7.366 rho2= 7.319 |cm|=0.060  dphi/dt=+0.00096 |pred|=0.00115 ratio=0.838  dE=-5.49e-07 dSz=+2.258
+  t=   800-   999: rho= 6.105 rho1= 6.298 rho2= 5.912 |cm|=0.192  dphi/dt=-0.00080 |pred|=0.00110 ratio=0.725  dE=-7.06e-07 dSz=-0.284
+  t=  1000-  1199: rho= 5.193 rho1= 5.261 rho2= 5.144 |cm|=0.358  dphi/dt=-0.00504 |pred|=0.00435 ratio=1.159  dE=-8.63e-07 dSz=-3.225
+  t=  1200-  1399: rho= 5.659 rho1= 5.280 rho2= 6.044 |cm|=0.404  dphi/dt=-0.00234 |pred|=0.00245 ratio=0.955  dE=-1.02e-06 dSz=-4.783
+  t=  1400-  1599: rho= 5.869 rho1= 5.789 rho2= 5.986 |cm|=0.481  dphi/dt=-0.00156 |pred|=0.00177 ratio=0.881  dE=-1.18e-06 dSz=-3.420
+
+## collapse_time.py
+g0.56_R11_a0.01_Rd5R: N=10973 Q: +0.960 -> +0.960  R_eff: 10.786 -> 8.388 at t=600  dR/dt (second half)=-5.14e-03  tau_c=R/|dR/dt|=2.1e+03  |X| max=0.17  dE=-3.403e-02
+   t=     0 Q=+0.960 R_eff=10.786 X=(+0.00,+0.00) zeros r=(6.43,6.36)
+   t=   150 Q=+0.960 R_eff=10.432 X=(-0.00,-0.06) zeros r=(6.53,6.35)
+   t=   300 Q=+0.960 R_eff=9.972 X=(+0.03,-0.07) zeros r=(6.43,5.71)
+   t=   450 Q=+0.960 R_eff=9.345 X=(+0.11,+0.01) zeros r=(5.98,6.03)
+   t=   600 Q=+0.960 R_eff=8.388 X=(+0.01,+0.16) zeros r=(4.71,5.83)
+g0.56_R11_a0_Rd5R: N=10973 Q: +0.960 -> +0.960  R_eff: 10.786 -> 8.378 at t=600  dR/dt (second half)=-5.22e-03  tau_c=R/|dR/dt|=2.07e+03  |X| max=0.17  dE=-1.191e-04
+   t=     0 Q=+0.960 R_eff=10.786 X=(+0.00,+0.00) zeros r=(6.43,6.36)
+   t=   150 Q=+0.960 R_eff=10.459 X=(-0.00,-0.06) zeros r=(6.53,6.35)
+   t=   300 Q=+0.960 R_eff=10.008 X=(+0.03,-0.07) zeros r=(6.43,5.71)
+   t=   450 Q=+0.960 R_eff=9.440 X=(+0.11,-0.00) zeros r=(6.12,6.13)
+   t=   600 Q=+0.960 R_eff=8.378 X=(+0.02,+0.17) zeros r=(4.78,5.85)

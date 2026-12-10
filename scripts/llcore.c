@@ -1,0 +1,30 @@
+/* Landau-Lifshitz RK4 core for the three-coupling triangular lattice (used through ctypes).
+   dS/dt = -S x H + alpha S x (S x H),  H_i = sum_j J_ij S_j.  Build: gcc -O3 -march=native -fopenmp -shared -fPIC */
+#include <math.h>
+#include <stdlib.h>
+static void rhs(int N,const int*nb,const double*w,const unsigned char*mov,const double*S,double*k,double al){
+  #pragma omp parallel for schedule(static)
+  for(int i=0;i<N;i++){
+    if(!mov[i]){k[3*i]=k[3*i+1]=k[3*i+2]=0;continue;}
+    double hx=0,hy=0,hz=0;
+    for(int d=0;d<6;d++){int j=nb[6*i+d]; if(j>=0){double ww=w[6*i+d]; hx+=ww*S[3*j];hy+=ww*S[3*j+1];hz+=ww*S[3*j+2];}}
+    double sx=S[3*i],sy=S[3*i+1],sz=S[3*i+2];
+    double cx=sy*hz-sz*hy, cy=sz*hx-sx*hz, cz=sx*hy-sy*hx;
+    double dx=sy*cz-sz*cy, dy=sz*cx-sx*cz, dz=sx*cy-sy*cx;
+    k[3*i]=-cx+al*dx; k[3*i+1]=-cy+al*dy; k[3*i+2]=-cz+al*dz;
+  }
+}
+void run(int N,const int*nb,const double*w,const unsigned char*mov,double*S,double dt,double al,int nsteps){
+  int M=3*N; double*k1=malloc(8*M),*k2=malloc(8*M),*k3=malloc(8*M),*k4=malloc(8*M),*T=malloc(8*M);
+  for(int s=0;s<nsteps;s++){
+    rhs(N,nb,w,mov,S,k1,al);
+    for(int i=0;i<M;i++)T[i]=S[i]+0.5*dt*k1[i]; rhs(N,nb,w,mov,T,k2,al);
+    for(int i=0;i<M;i++)T[i]=S[i]+0.5*dt*k2[i]; rhs(N,nb,w,mov,T,k3,al);
+    for(int i=0;i<M;i++)T[i]=S[i]+dt*k3[i];     rhs(N,nb,w,mov,T,k4,al);
+    for(int i=0;i<N;i++){
+      double v[3]; for(int a=0;a<3;a++)v[a]=S[3*i+a]+dt/6*(k1[3*i+a]+2*k2[3*i+a]+2*k3[3*i+a]+k4[3*i+a]);
+      double n=sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]); for(int a=0;a<3;a++)S[3*i+a]=v[a]/n;
+    }
+  }
+  free(k1);free(k2);free(k3);free(k4);free(T);
+}
