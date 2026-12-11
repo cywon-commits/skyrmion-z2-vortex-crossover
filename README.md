@@ -569,3 +569,17 @@ Landau–Lifshitz 적분은 `scripts/llcore.c`(처음 실행할 때 자동으로
 ## 결함 동역학 발표 자료 그림
 
 `presentation/dynamics_deck_figures.py` (`data/defect_dynamics/`만 읽음): 자이로 결합 분배와 영점 쌍 세차를 다룬 한국어 발표 자료(Claude Slides, 10장)의 그림 11개. `python3 dynamics_deck_figures.py <출력 폴더>`. 한글 글꼴 Noto Sans CJK KR 필요.
+
+## 고정된 영점 위 스커미온 공명의 정규모드 (2026-12-11, `scripts/skyrmion_resonance.py`, `linear_modes.py`, `resonance_spectrum.py`)
+
+- `linear_modes.py g R [Rd/R] [kappa] [hard|bond:Δ] [n]`: `skyrmion_resonance.py`의 clean 평형(크기 벌점, 영점 고정)에서
+  Landau–Lifshitz를 선형화한 dξ/dt = Ω H_s ξ의 가장 느린 모드를 shift-invert로 구한다(R = 11에서 약 10초).
+  각 모드의 ω, 중심 X 궤도의 방향(CCW/CW), 무게가 놓인 영역(A 중심부, A 바깥, 영점 근처 B·C, 나머지 B·C)을 출력.
+- `resonance_spectrum.py file.csv [ω...]`: Z = X + iY의 부호 있는 스펙트럼(+ω = CCW, −ω = CW)과 주어진 진동수에서의 진폭.
+- 결과(`linear_modes_output.txt`, `resonance_spectrum_output.txt`, `resonance_R16_output.txt`):
+  공명 시계열은 한 모드가 아니라 방향이 반대인 두 모드의 합이고, 스펙트럼 봉우리는 선형 모드 진동수와 세 자리까지 같다.
+  - CCW 국소 모드(A 중심부 무게 0.25): bond:3, Rd = 5R에서 런던 ω_X와 g = 0.60: 0.00364/0.00362 (R = 11), 0.00186/0.00171 (R = 16);
+    g = 0.56: 0.00195/0.00190, 0.00104/0.00090; g = 0.53: 0.00069/0.00086, 0.00050/0.00041. hard 고정에서는 0.0135(R = 11)로 굳는다.
+  - CW 확장 모드(A 바깥 0.3, B·C 0.63): R = 11에서 0.0080, 0.0074, 0.0070(g = 0.60, 0.56, 0.53)으로 g에 거의 무관,
+    R = 16에서 0.0036. Rd/R = 3, 5, 8에서 0.030, 0.0080, 0.0024. 예전의 \"측정 ω\"(한 모드 맞춤)는 대개 이 모드였다.
+  - CCW 모드도 Rd/R에 따라 0.0071, 0.0036, 0.0028로 바뀐다(BP 꼬리가 테두리에 닿음, 확장 모드와 가까워짐).
