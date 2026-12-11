@@ -566,6 +566,13 @@ data/      각 스크립트의 출력과 4절의 스핀 배열
 ## 발표 자료 그림
 
 `presentation/deck_figures.py` (모식도와 격자 상태 그림, 저장소의 `data/`만 읽음), `presentation/deck_equations.py` (수식 그림). `presentation/`에서 실행하면 PNG가 그 폴더에 생긴다. 발표 자료(Claude Slides) 12장에 쓰인 그림이다.
+## 동반 논문: 부격자 어긋남과 강탄성 스커미온 격자 (별도 저장소)
+
+4–16절(DMI 스커미온, 거울선의 선행 전이, E₂ 이중항 문턱, 띠와 그 끝의 1차 전이, (n, φ) 유효 이론, 스커미온 격자의 강탄성 전이)의
+스크립트·자료·그림(fig8–fig17)과 발표 그림 스크립트를 2026-12-11에
+[`skyrmion-sublattice-shift-ferroelastic`](https://github.com/cywon-commits/skyrmion-sublattice-shift-ferroelastic)로 복사했다
+(이 저장소의 커밋 aadd1e1 기준). 원본은 이 저장소에도 그대로 남아 있고, 이후의 동반 논문 작업은 새 저장소에서 한다.
+
 ## 결함 동역학 (별도 저장소로 이동)
 
 결함 동역학(자이로 결합 G_X·G_v의 정적 분배, 영점 쌍의 장시간 동역학, 스커미온 공명, 캔팅 상의 A형·B형 골드스톤 모드,
