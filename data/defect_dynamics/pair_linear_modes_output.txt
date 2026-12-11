@@ -1,0 +1,33 @@
+pair g=0.56 R=11.0 Rd=5.0R off=(0.31, 0.17): residual 2.6e-07  zeros at rho 7.44, 6.43
+  omega 0.00368  period  1707.2  near-zero weight 0.00  zero1 |dz| 0.027 CCW (|drho| 0.004, |rho dphi| 0.026)  zero2 |dz| 0.004 CW (|drho| 0.004, |rho dphi| 0.001)
+  omega 0.00812  period   773.9  near-zero weight 0.09  zero1 |dz| 0.318 CCW (|drho| 0.258, |rho dphi| 0.185)  zero2 |dz| 0.200 CCW (|drho| 0.183, |rho dphi| 0.080)
+  omega 0.01044  period   601.6  near-zero weight 0.24  zero1 |dz| 0.352 CCW (|drho| 0.197, |rho dphi| 0.292)  zero2 |dz| 0.533 CCW (|drho| 0.328, |rho dphi| 0.420)
+  omega 0.01779  period   353.1  near-zero weight 0.00  zero1 |dz| 0.043 CCW (|drho| 0.007, |rho dphi| 0.043)  zero2 |dz| 0.037 CCW (|drho| 0.008, |rho dphi| 0.036)
+  omega 0.02047  period   307.0  near-zero weight 0.01  zero1 |dz| 0.080 CCW (|drho| 0.070, |rho dphi| 0.038)  zero2 |dz| 0.090 CCW (|drho| 0.074, |rho dphi| 0.051)
+  omega 0.02870  period   219.0  near-zero weight 0.00  zero1 |dz| 0.014 CCW (|drho| 0.004, |rho dphi| 0.013)  zero2 |dz| 0.013 CCW (|drho| 0.004, |rho dphi| 0.012)
+pair g=0.56 R=11.0 Rd=5.0R off=(0.001, 0.0005): residual 3.4e-07  zeros at rho 6.90, 6.89
+  omega 0.00470  period  1338.2  near-zero weight 0.09  zero1 |dz| 0.328 CCW (|drho| 0.103, |rho dphi| 0.312)  zero2 |dz| 0.305 CCW (|drho| 0.069, |rho dphi| 0.297)
+  omega 0.00706  period   890.1  near-zero weight 0.06  zero1 |dz| 0.213 CCW (|drho| 0.186, |rho dphi| 0.103)  zero2 |dz| 0.254 CCW (|drho| 0.197, |rho dphi| 0.159)
+  omega 0.01569  period   400.6  near-zero weight 0.01  zero1 |dz| 0.078 CCW (|drho| 0.037, |rho dphi| 0.069)  zero2 |dz| 0.082 CCW (|drho| 0.038, |rho dphi| 0.073)
+  omega 0.02068  period   303.8  near-zero weight 0.00  zero1 |dz| 0.064 CCW (|drho| 0.059, |rho dphi| 0.025)  zero2 |dz| 0.066 CCW (|drho| 0.060, |rho dphi| 0.028)
+pair g=0.53 R=11.0 Rd=5.0R off=(0.31, 0.17): residual 1.6e-07  zeros at rho 7.48, 7.61
+  omega 0.00410  period  1532.5  near-zero weight 0.00  zero1 |dz| 0.055 CCW (|drho| 0.010, |rho dphi| 0.054)  zero2 |dz| 0.109 CCW (|drho| 0.056, |rho dphi| 0.093)
+  omega 0.00458  period  1373.4  near-zero weight 0.07  zero1 |dz| 0.445 CCW (|drho| 0.389, |rho dphi| 0.217)  zero2 |dz| 0.369 CCW (|drho| 0.339, |rho dphi| 0.147)
+  omega 0.00694  period   905.4  near-zero weight 0.10  zero1 |dz| 0.445 CCW (|drho| 0.257, |rho dphi| 0.363)  zero2 |dz| 0.499 CCW (|drho| 0.312, |rho dphi| 0.389)
+  omega 0.01300  period   483.4  near-zero weight 0.00  zero1 |dz| 0.063 CCW (|drho| 0.005, |rho dphi| 0.063)  zero2 |dz| 0.073 CCW (|drho| 0.008, |rho dphi| 0.072)
+  omega 0.01516  period   414.4  near-zero weight 0.01  zero1 |dz| 0.137 CCW (|drho| 0.120, |rho dphi| 0.066)  zero2 |dz| 0.143 CCW (|drho| 0.124, |rho dphi| 0.071)
+  omega 0.02053  period   306.1  near-zero weight 0.00  zero1 |dz| 0.031 CCW (|drho| 0.011, |rho dphi| 0.029)  zero2 |dz| 0.020 CCW (|drho| 0.005, |rho dphi| 0.019)
+pair g=0.6 R=11.0 Rd=5.0R off=(0.31, 0.17): residual 1.6e-07  zeros at rho 6.69, 7.31
+  omega 0.00170  period  3704.7  near-zero weight 0.00  zero1 |dz| 0.012 CW (|drho| 0.000, |rho dphi| 0.012)  zero2 |dz| 0.016 CW (|drho| 0.000, |rho dphi| 0.016)
+  omega 0.01926  period   326.2  near-zero weight 0.01  zero1 |dz| 0.084 CCW (|drho| 0.068, |rho dphi| 0.051)  zero2 |dz| 0.050 CCW (|drho| 0.040, |rho dphi| 0.030)
+  omega 0.02384  period   263.5  near-zero weight 0.00  zero1 |dz| 0.057 CCW (|drho| 0.030, |rho dphi| 0.049)  zero2 |dz| 0.035 CCW (|drho| 0.012, |rho dphi| 0.033)
+  omega 0.02681  period   234.4  near-zero weight 0.17  zero1 |dz| 0.333 CCW (|drho| 0.228, |rho dphi| 0.243)  zero2 |dz| 0.229 CCW (|drho| 0.122, |rho dphi| 0.193)
+  omega 0.03242  period   193.8  near-zero weight 0.10  zero1 |dz| 0.137 CCW (|drho| 0.113, |rho dphi| 0.078)  zero2 |dz| 0.287 CCW (|drho| 0.192, |rho dphi| 0.214)
+  omega 0.03721  period   168.9  near-zero weight 0.00  zero1 |dz| 0.008 CCW (|drho| 0.008, |rho dphi| 0.003)  zero2 |dz| 0.015 CCW (|drho| 0.012, |rho dphi| 0.008)
+pair g=0.56 R=16.0 Rd=5.0R off=(0.31, 0.17): residual 2.7e-07  zeros at rho 9.74, 9.48
+  omega 0.00255  period  2467.8  near-zero weight 0.00  zero1 |dz| 0.048 CCW (|drho| 0.038, |rho dphi| 0.030)  zero2 |dz| 0.016 CCW (|drho| 0.014, |rho dphi| 0.007)
+  omega 0.00310  period  2027.3  near-zero weight 0.03  zero1 |dz| 0.227 CCW (|drho| 0.184, |rho dphi| 0.134)  zero2 |dz| 0.072 CCW (|drho| 0.068, |rho dphi| 0.026)
+  omega 0.00574  period  1095.1  near-zero weight 0.14  zero1 |dz| 0.148 CCW (|drho| 0.039, |rho dphi| 0.143)  zero2 |dz| 0.496 CCW (|drho| 0.340, |rho dphi| 0.361)
+  omega 0.01220  period   515.0  near-zero weight 0.00  zero1 |dz| 0.028 CCW (|drho| 0.003, |rho dphi| 0.027)  zero2 |dz| 0.033 CCW (|drho| 0.008, |rho dphi| 0.032)
+  omega 0.01355  period   463.8  near-zero weight 0.00  zero1 |dz| 0.042 CCW (|drho| 0.039, |rho dphi| 0.017)  zero2 |dz| 0.055 CCW (|drho| 0.046, |rho dphi| 0.031)
+  omega 0.01966  period   319.7  near-zero weight 0.00  zero1 |dz| 0.008 CCW (|drho| 0.002, |rho dphi| 0.008)  zero2 |dz| 0.009 CCW (|drho| 0.003, |rho dphi| 0.009)

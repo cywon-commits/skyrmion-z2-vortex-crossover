@@ -8,16 +8,22 @@ Eigenvalues come in pairs +-i omega; the ones closest to zero are the slow modes
 handled by Sherman-Morrison inside the shift-invert solve.
 For each slow mode it prints omega, the sense of the orbit of the centre X (CCW/CW), |dX| per unit mode norm, and where the
 mode lives: A inside 1.5 R of the centre, A outside, B/C within 3 of a held zero, B/C elsewhere.
-usage: python3 linear_modes.py g R [Rd/R=5] [kappa=0.005] [hard | bond:Delta] [nmodes=8]"""
+Optional last argument "anti": start from the mirror image S(x, -y) of the texture (an antiskyrmion of n, Q -> -Q; sites keep
+their sublattice).  Isotropic exchange dynamics is invariant under a pure spatial mirror (spins untouched), so every
+frequency is unchanged and every real-space orbit sense flips; the two lowest modes stay opposite in sense.
+usage: python3 linear_modes.py g R [Rd/R=5] [kappa=0.005] [hard | bond:Delta] [nmodes=8] [anti]"""
 import numpy as np, sys, scipy.sparse as sp, scipy.sparse.linalg as sla
 from scipy.optimize import minimize
 from defect_dyn_common import *
 g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)>3 else 5.
 kap=float(sys.argv[4]) if len(sys.argv)>4 else 0.005; hold=sys.argv[5] if len(sys.argv)>5 else "hard"
-nm=int(sys.argv[6]) if len(sys.argv)>6 else 8
+nm=int(sys.argv[6]) if len(sys.argv)>6 else 8; anti=len(sys.argv)>7 and sys.argv[7]=="anti"
 D=Disk(g,k*R); P=predict(g,R,k*R); A=D.sub==0; BC=~A
 rs=R/np.sqrt(3); zs=[rs+0j,-rs+0j]
-n=bp(D.pos,R); S=D.ansatz(R,zs); S[A]=-n[A]; pin=D.pins(zs); S[pin]=n[pin]
+if anti: pos0=D.pos.copy(); D.pos=pos0*np.array([1.,-1.])
+n=bp(D.pos,R); S=D.ansatz(R,zs); S[A]=-n[A]
+if anti: D.pos=pos0
+pin=D.pins(zs); S[pin]=n[pin]
 free=BC.copy(); free[pin]=False; S,res=D.relax(S,free)
 zp=[D.pos[pin[0]]*0.5+D.pos[pin[1]]*0.5, D.pos[pin[2]]*0.5+D.pos[pin[3]]*0.5]
 mov=np.hypot(*D.pos.T)<k*R-2

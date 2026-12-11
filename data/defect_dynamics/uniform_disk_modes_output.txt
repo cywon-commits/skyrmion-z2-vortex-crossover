@@ -1,0 +1,45 @@
+uniform g=0.6 Rd=55.0: N=10973 moving=10183 bulk residual 1.1e-16  rho_e=0.7217 rho_nu=0.8275 rho_n=0.1058 s_net=0.2566
+  type-B prediction, R_D=53.0: m=0: 0.00620  m=1: 0.01574  m=2: 0.02828
+  type-B prediction, R_D=53.5: m=0: 0.00609  m=1: 0.01545  m=2: 0.02775
+  omega 0.00609  m +0  tilt sense CW  A weight 0.37
+  omega 0.01536  m +1  tilt sense CW  A weight 0.37
+  omega 0.01538  m -1  tilt sense CW  A weight 0.37
+  omega 0.02738  m +2  tilt sense CW  A weight 0.37
+  omega 0.02742  m -2  tilt sense CW  A weight 0.37
+  omega 0.03157  m +0  tilt sense CW  A weight 0.37
+uniform g=0.6 Rd=88.0: N=28084 moving=26825 bulk residual 1.1e-16  rho_e=0.7217 rho_nu=0.8275 rho_n=0.1058 s_net=0.2566
+  type-B prediction, R_D=86.0: m=0: 0.00235  m=1: 0.00598  m=2: 0.01074
+  type-B prediction, R_D=86.5: m=0: 0.00233  m=1: 0.00591  m=2: 0.01062
+  omega 0.00233  m +0  tilt sense CW  A weight 0.37
+  omega 0.00590  m +1  tilt sense CW  A weight 0.37
+  omega 0.00590  m -1  tilt sense CW  A weight 0.37
+  omega 0.01057  m -2  tilt sense CW  A weight 0.37
+  omega 0.01058  m +2  tilt sense CW  A weight 0.37
+  omega 0.01220  m +0  tilt sense CW  A weight 0.37
+uniform g=0.6 Rd=33.0: N=3945 moving=3484 bulk residual 1.1e-16  rho_e=0.7217 rho_nu=0.8275 rho_n=0.1058 s_net=0.2566
+  type-B prediction, R_D=31.0: m=0: 0.01812  m=1: 0.04601  m=2: 0.08266
+  type-B prediction, R_D=31.5: m=0: 0.01755  m=1: 0.04456  m=2: 0.08005
+  omega 0.01746  m +0  tilt sense CW  A weight 0.37
+  omega 0.04356  m -1  tilt sense CW  A weight 0.37
+  omega 0.04367  m -1  tilt sense CW  A weight 0.37
+  omega 0.05393  m +3  tilt sense CW  A weight 0.00
+  omega 0.07657  m -2  tilt sense CW  A weight 0.36
+  omega 0.07687  m -2  tilt sense CW  A weight 0.36
+uniform g=0.56 Rd=55.0: N=10973 moving=10183 bulk residual 0.0e+00  rho_e=0.7732 rho_nu=0.8388 rho_n=0.0656 s_net=0.3024
+  type-B prediction, R_D=53.0: m=0: 0.00548  m=1: 0.01392  m=2: 0.02500
+  type-B prediction, R_D=53.5: m=0: 0.00538  m=1: 0.01366  m=2: 0.02454
+  omega 0.00539  m +0  tilt sense CW  A weight 0.36
+  omega 0.01361  m +1  tilt sense CW  A weight 0.36
+  omega 0.01362  m +1  tilt sense CW  A weight 0.36
+  omega 0.02410  m +2  tilt sense CW  A weight 0.00
+  omega 0.02429  m -2  tilt sense CW  A weight 0.35
+  omega 0.02433  m -2  tilt sense CW  A weight 0.36
+uniform g=0.53 Rd=55.0: N=10973 moving=10183 bulk residual 2.2e-16  rho_e=0.8170 rho_nu=0.8507 rho_n=0.0337 s_net=0.3413
+  type-B prediction, R_D=53.0: m=0: 0.00503  m=1: 0.01277  m=2: 0.02293
+  type-B prediction, R_D=53.5: m=0: 0.00493  m=1: 0.01253  m=2: 0.02251
+  omega 0.00494  m +0  tilt sense CW  A weight 0.35
+  omega 0.01249  m +1  tilt sense CW  A weight 0.34
+  omega 0.01250  m -1  tilt sense CW  A weight 0.34
+  omega 0.01681  m -3  tilt sense CW  A weight 0.00
+  omega 0.02232  m +2  tilt sense CW  A weight 0.34
+  omega 0.02235  m -2  tilt sense CW  A weight 0.34
