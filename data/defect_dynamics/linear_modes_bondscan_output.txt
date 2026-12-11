@@ -1,0 +1,12 @@
+== bond:1
+g=0.6 R=11.0 bond:1: N=28084 moving=26825  max tangential residual 1.2e-06  Phi-Phi0 -4.02e-01
+  omega 0.00231  period   2715.0  |dX| 0.312  sense CW  tilt 0.0117  |dX|/(R tilt/2) 4.85  A core(r<1.5R) 0.03
+  omega 0.00301  period   2085.2  |dX| 0.295  sense CCW  tilt 0.0020  |dX|/(R tilt/2) 27.13  A core(r<1.5R) 0.
+== bond:10
+g=0.6 R=11.0 bond:10: N=28084 moving=26825  max tangential residual 2.3e-05  Phi-Phi0 -2.91e-01
+  omega 0.00250  period   2517.6  |dX| 0.292  sense CW  tilt 0.0116  |dX|/(R tilt/2) 4.58  A core(r<1.5R) 0.03
+  omega 0.00265  period   2374.9  |dX| 0.300  sense CCW  tilt 0.0027  |dX|/(R tilt/2) 20.24  A core(r<1.5R) 0.
+== bond:30
+g=0.6 R=11.0 bond:30: N=28084 moving=26825  max tangential residual 2.1e-05  Phi-Phi0 -2.71e-01
+  omega 0.00248  period   2532.9  |dX| 0.277  sense CW  tilt 0.0086  |dX|/(R tilt/2) 5.87  A core(r<1.5R) 0.11
+  omega 0.00260  period   2418.9  |dX| 0.309  sense CCW  tilt 0.0077  |dX|/(R tilt/2) 7.33  A core(r<1.5R) 0.1

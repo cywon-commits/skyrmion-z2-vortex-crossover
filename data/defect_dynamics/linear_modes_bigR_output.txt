@@ -1,0 +1,9 @@
+== R=8 Rd/R=8
+  omega 0.00416  period   1511.4  |dX| 0.279  sense CCW  til
+  omega 0.00494  period   1271.4  |dX| 0.304  sense CW  tilt
+== R=16 Rd/R=8
+  omega 0.00104  period   6030.4  |dX| 0.318  sense CW  tilt
+  omega 0.00161  period   3913.7  |dX| 0.303  sense CCW  til
+== R=16 Rd/R=6
+  omega 0.00166  period   3782.7  |dX| 0.296  sense CCW  til
+  omega 0.00226  period   2774.5  |dX| 0.316  sense CW  tilt

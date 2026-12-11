@@ -11,13 +11,15 @@ mode lives: A inside 1.5 R of the centre, A outside, B/C within 3 of a held zero
 Optional last argument "anti": start from the mirror image S(x, -y) of the texture (an antiskyrmion of n, Q -> -Q; sites keep
 their sublattice).  Isotropic exchange dynamics is invariant under a pure spatial mirror (spins untouched), so every
 frequency is unchanged and every real-space orbit sense flips; the two lowest modes stay opposite in sense.
-usage: python3 linear_modes.py g R [Rd/R=5] [kappa=0.005] [hard | bond:Delta] [nmodes=8] [anti]"""
+Optional "ritz": also project the dynamics on global in-plane rotations with envelope J0(j01 r/R_D) applied to all spins
+(dS = psi a x S0), the lattice counterpart of the beta coordinate of two_coordinate_model.py: prints K_beta, G_beta, omega_beta.
+usage: python3 linear_modes.py g R [Rd/R=5] [kappa=0.005] [hard | bond:Delta] [nmodes=8] [anti] [ritz]"""
 import numpy as np, sys, scipy.sparse as sp, scipy.sparse.linalg as sla
 from scipy.optimize import minimize
 from defect_dyn_common import *
 g,R=float(sys.argv[1]),float(sys.argv[2]); k=float(sys.argv[3]) if len(sys.argv)>3 else 5.
 kap=float(sys.argv[4]) if len(sys.argv)>4 else 0.005; hold=sys.argv[5] if len(sys.argv)>5 else "hard"
-nm=int(sys.argv[6]) if len(sys.argv)>6 else 8; anti=len(sys.argv)>7 and sys.argv[7]=="anti"
+nm=int(sys.argv[6]) if len(sys.argv)>6 else 8; anti="anti" in sys.argv[7:]; ritz="ritz" in sys.argv[7:]
 D=Disk(g,k*R); P=predict(g,R,k*R); A=D.sub==0; BC=~A
 rs=R/np.sqrt(3); zs=[rs+0j,-rs+0j]
 if anti: pos0=D.pos.copy(); D.pos=pos0*np.array([1.,-1.])
@@ -70,6 +72,14 @@ pv=np.zeros(2*m); gz=np.zeros(D.N); gz[A]=(1+S0[A,2])/2      # dPhi/dS_z
 pv[0::2]=gz[idx]*U[idx,2]; pv[1::2]=gz[idx]*V[idx,2]
 Om=sp.lil_matrix((2*m,2*m)); Om=sp.csr_matrix((np.tile([1.,-1.],m),(np.arange(2*m),np.arange(2*m)^1)),shape=(2*m,2*m))
 # Omega: (Omega x)_a = x_b, (Omega x)_b = -x_a
+if ritz:
+    from scipy.special import j0 as J0
+    RDl=k*R-1.5; rr=np.hypot(*D.pos.T); ps=np.where(rr<RDl,J0(2.4048*rr/RDl),0.)
+    Vr=[]
+    for a in (np.array([1.,0,0]),np.array([0,1.,0])):
+        dSr=ps[:,None]*np.cross(a,S0); x=np.zeros(2*m); x[0::2]=np.sum(dSr[idx]*U[idx],1); x[1::2]=np.sum(dSr[idx]*V[idx],1); Vr.append(x)
+    Vr=np.array(Vr).T; Kr=Vr.T@(Hs@Vr)+kap*np.outer(Vr.T@pv,Vr.T@pv); Gr=-(Vr.T@(Om@Vr))
+    print(f"  Ritz on beta: K_beta = {Kr[0,0]:.4f},{Kr[1,1]:.4f}  G_beta = {Gr[0,1]:+.3f}  omega_beta = {np.sqrt(np.linalg.det(0.5*(Kr+Kr.T)))/abs(Gr[0,1]):.5f}")
 M0=(Om@Hs).tocsc(); lu=sla.splu(M0); op=Om@pv; y=lu.solve(op); den=1+kap*pv@y
 def solve(b):    # (M0 + kap op pv^T)^-1 b
     x=lu.solve(b); return x-y*(kap*(pv@x)/den)
