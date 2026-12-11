@@ -4,6 +4,9 @@ uniform g Rd [nm]: uniform canted state (n = z, A = -n, B,C = c n +- s x) in a d
         s_net omega = sqrt(rho_e rho_nu) k^2,  k = j_{|m|,1}/R_D,  s_net = (2c - 1) S/A_c,
         rho_e = (sqrt3/2) c  (rotations about e),  rho_nu = (c + g)/sqrt3  (about the normal of the spin plane),
         rho_n = g s^2/sqrt3 (about n, the canting stiffness; type-A partner, linear in k).
+    Type-A (canting phase, rotation about n): susceptibility to a field along n (= rotation rate in the rotating frame)
+        chi_n = 1/(3 g A_c) (B, C fold toward n: c -> (1 + h/3)/(2g)),  c_A = sqrt(rho_n/chi_n) = (3/sqrt2) g s,
+        omega_m = c_A j_{|m|,1}/R_D;  these modes leave A still (A weight 0).
     For each mode: omega, angular number m of the n-tilt (dominant circular component), sense of the tilt rotation, weight of
     the A tilt (type-B modes tilt n; the type-A mode rotates e about n and leaves A nearly still).
 pair g R rho0 [Rd/R=5] [offx offy] [nm]: the free-pair equilibrium of slow_release.py clean (A pinned as BP, B and C free,
@@ -24,6 +27,9 @@ if mode=="uniform":
     H=D.Jm@S; t=H-np.sum(H*S,1)[:,None]*S
     print(f"uniform g={g} Rd={Rd}: N={D.N} moving={len(idx)} bulk residual {np.abs(t[idx][r[idx]<Rd-4]).max():.1e}  "
           f"rho_e={rho_e:.4f} rho_nu={rho_nu:.4f} rho_n={rho_n:.4f} s_net={snet:.4f}")
+    chi=1/(3*g*A_c); cA=np.sqrt(rho_n/chi)    # A-type (canting phase): L = chi/2 phidot^2 - rho_n/2 (grad phi)^2
+    print(f"  type-A: chi_n = 1/(3 g A_c) = {chi:.4f}, c_A = sqrt(rho_n/chi_n) = (3/sqrt2) g s = {cA:.4f};  R_D={Rd-1.5}: "
+          +"  ".join(f"m={m}: {cA*jn_zeros(m,1)[0]/(Rd-1.5):.5f}" for m in (0,1,2)))
     for RD in (Rd-2,Rd-1.5):
         print(f"  type-B prediction, R_D={RD}: "+"  ".join(f"m={m}: {np.sqrt(rho_e*rho_nu)/snet*(jn_zeros(m,1)[0]/RD)**2:.5f}" for m in (0,1,2)))
     A=np.where(D.sub==0)[0]; th=np.arctan2(D.pos[A,1],D.pos[A,0])

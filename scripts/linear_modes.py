@@ -93,5 +93,10 @@ for kk in range(len(mu)):
     ts=np.linspace(0,2*np.pi/om,64,endpoint=False); Xt=np.real(cX[None,:]*np.exp(1j*om*ts)[:,None])
     Lz=np.mean(Xt[:,0]*np.roll(Xt[:,1],-1)-Xt[:,1]*np.roll(Xt[:,0],-1))
     wts={kn:np.sum(np.abs(dS[msk])**2) for kn,msk in regions.items()}
-    print(f"  omega {om:.5f}  period {2*np.pi/om:8.1f}  |dX| {np.linalg.norm(cX):.3f}  sense {'CCW' if Lz>0 else 'CW'}  "
+    # far-field tilt of n = -A: fit dn_x, dn_y on A sites with 2.5R < r < 0.6 Rd to beta_c J0(j01 r/R_D) (complex amplitudes)
+    from scipy.special import j0 as J0
+    ring=A&(rA>2.5*R)&(rA<0.6*k*R); prof=J0(2.4048*rA[ring]/(k*R-1.5)); dn=-dS[ring,:2]
+    bc=np.array([np.vdot(prof,dn[:,q])/np.vdot(prof,prof) for q in (0,1)])
+    tilt=np.linalg.norm(bc); mob=np.linalg.norm(cX)/(R*tilt/2) if tilt>0 else np.nan
+    print(f"  omega {om:.5f}  period {2*np.pi/om:8.1f}  |dX| {np.linalg.norm(cX):.3f}  sense {'CCW' if Lz>0 else 'CW'}  tilt {tilt:.4f}  |dX|/(R tilt/2) {mob:.2f}  "
           +"  ".join(f"{kn} {wv:.2f}" for kn,wv in wts.items()))
