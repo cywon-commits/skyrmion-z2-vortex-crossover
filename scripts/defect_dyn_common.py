@@ -11,6 +11,7 @@ def _lib():
         subprocess.check_call(["gcc","-O3","-march=native","-fopenmp","-shared","-fPIC",src,"-o",so,"-lm"])
     L=ctypes.CDLL(so); P=np.ctypeslib.ndpointer
     L.run.argtypes=[ctypes.c_int,P(np.int32),P(np.float64),P(np.uint8),ctypes.c_void_p,P(np.float64),ctypes.c_double,ctypes.c_double,ctypes.c_int]
+    L.run_p.argtypes=[ctypes.c_int,P(np.int32),P(np.float64),P(np.uint8),ctypes.c_void_p,P(np.uint8),ctypes.c_double,ctypes.c_double,P(np.float64),ctypes.c_double,ctypes.c_double,ctypes.c_int]
     return L
 def unit(v): return v/np.linalg.norm(v,axis=-1)[...,None]
 def bp(pos,R,X=(0.,0.)):
@@ -67,6 +68,12 @@ class Disk:
         S=np.ascontiguousarray(S); he=None if hext is None else np.ascontiguousarray(hext,dtype=np.float64)
         s.lib.run(s.N,np.ascontiguousarray(s.nbr.ravel()),np.ascontiguousarray(s.w.ravel()),np.ascontiguousarray(mov.astype(np.uint8)),
                   None if he is None else he.ctypes.data,S,dt,alpha,nsteps); return S
+    def run_p(s,S,mov,dt,alpha,nsteps,isA,kap,Phi0,hext=None):
+        """As run, plus the conservative size constraint on the sites flagged by isA (see llcore.c, run_p)."""
+        S=np.ascontiguousarray(S)
+        he=None if hext is None else np.ascontiguousarray(hext,dtype=np.float64)
+        s.lib.run_p(s.N,np.ascontiguousarray(s.nbr.ravel()),np.ascontiguousarray(s.w.ravel()),np.ascontiguousarray(mov.astype(np.uint8)),None if he is None else he.ctypes.data,
+                    np.ascontiguousarray(isA.astype(np.uint8)),kap,Phi0,S,dt,alpha,nsteps); return S
     def local_n(s,S):
         """Collinear axis seen by each site: minus the mean of the neighbouring A spins (A sites: -S itself)."""
         isA=(s.sub==0); acc=np.zeros_like(S)

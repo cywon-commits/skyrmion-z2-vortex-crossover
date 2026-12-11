@@ -6,7 +6,7 @@ centres), the exchange energy E_ex (field term removed) and the field energy.
 Small oscillations of the free pair: p_phi = G_v rho^2 is conjugate to phi, so
     omega = sqrt(E_rhorho E_phiphi) / (2 G_v rho_eq),
 with E_rhorho, E_phiphi the curvatures of E_ex along the measured rho and phi.
-usage: python3 pair_landscape.py g R [Rd/R=5] [h0=0.3] [w=0.8] [offx offy]"""
+usage: python3 pair_landscape.py g R [Rd/R=5] [h0=0.3] [w=0.8] [offx offy] [phionly|full]"""
 import numpy as np, sys
 from scipy.optimize import minimize
 from defect_dyn_common import *
@@ -46,7 +46,19 @@ def scan(targets,label):
         rows.append((abs(zt),np.angle(zt),abs(zm),np.angle(zm),abs(a),abs(b),Eex-E0,-np.sum(he*S)))
     rows=np.array(rows); np.savetxt(f"landscape_{label}_g{g}_R{R:g}_off{off[0]:g}_{off[1]:g}.csv",rows,delimiter=",",
         header="rho_target,phi_target,rho_meas,phi_meas,|z1|,|z2|,E_ex-E0,E_field",comments="",fmt="%.10g"); return rows
-dphi=np.radians(np.arange(-24,24.01,1.0)); A=scan([rho_eq*np.exp(1j*(phi_eq+d)) for d in dphi],"phi")
+phionly=len(sys.argv)>8 and sys.argv[8]=="phionly"
+if len(sys.argv)>8 and sys.argv[8]=="full":   # half turn, harmonic decomposition: the pair repeats after pi, so only cos/sin(2m phi)
+    F=scan([rho_eq*np.exp(1j*(phi_eq+d)) for d in np.radians(np.arange(0,180.01,2.0))],"full"); ph=np.unwrap(F[:,3]*2)/2; E=F[:,6]
+    cols=[np.ones_like(ph)]+[f(2*m*ph) for m in range(1,4) for f in (np.cos,np.sin)]; X=np.array(cols).T; c,*_=np.linalg.lstsq(X,E,rcond=None)
+    amp=[np.hypot(c[2*m-1],c[2*m]) for m in range(1,4)]; res=E-X@c
+    print(f"  SUMMARY off={off} |off|={np.hypot(*off):.3f} dir={np.degrees(np.arctan2(off[1],off[0])):.0f} g={g} xi_e={P['xi']:.2f}: U2={amp[0]:.2e} U4={amp[1]:.2e} U6={amp[2]:.2e}"
+          f"  ripple (residual) range={res.max()-res.min():.2e} rms={res.std():.2e}  measured-phi span={np.degrees(ph[-1]-ph[0]):.0f} deg  rho_eq={rho_eq:.3f}")
+    sys.exit()
+dphi=np.radians(np.arange(-24,24.01,1.0 if not phionly else 2.0)); A=scan([rho_eq*np.exp(1j*(phi_eq+d)) for d in dphi],"phi")
+if phionly:
+    c2=np.polyfit(A[:,3]-phi_eq,A[:,6],2); res=A[:,6]-np.polyval(c2,A[:,3]-phi_eq)
+    print(f"  SUMMARY off={off} |off|={np.hypot(*off):.3f} dir={np.degrees(np.arctan2(off[1],off[0])):.0f} g={g}: broad E_phiphi={2*c2[0]:.5f}  ripple range={res.max()-res.min():.2e} rms={res.std():.2e}  rho_eq={rho_eq:.3f}")
+    sys.exit()
 drho=np.arange(-1.2,1.21,0.05); B=scan([(rho_eq+d)*np.exp(1j*phi_eq) for d in drho],"rho")
 print("  phi scan: target dphi(deg), measured dphi(deg), measured rho, E_ex-E0")
 for r in A[::4]: print(f"   {np.degrees(r[1]-phi_eq):+6.1f} {np.degrees(r[3]-phi_eq):+7.2f} {r[2]:7.3f} {r[6]:+.6f}")

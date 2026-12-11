@@ -16,7 +16,7 @@ off=(float(sys.argv[10]),float(sys.argv[11])) if len(sys.argv)>11 else (0.31,0.1
 D=Disk(g,k*R,off=off); P=predict(g,R,k*R); n=bp(D.pos,R); mov=D.sub!=0; dt=0.04; ns=25
 zs=[rho0+0j,-rho0+0j]; S=D.ansatz(R,zs); rec=[]; t=0.
 def site_field(idx,h):
-    he=np.zeros_like(n); he[idx]=h*n[idx]; return he
+    he=np.zeros_like(n); he[idx]=-h*n[idx]; return he   # the core's field is dE/dS: -h n pulls S toward n
 if mode=="ramp":
     pin=D.pins(zs); S[pin]=n[pin]; free=mov.copy(); free[pin]=False; S,res=D.relax(S,free)
     hp=10.; S=D.run(S,mov,dt,1.0,int(30/dt),site_field(pin,hp))
